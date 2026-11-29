@@ -24,7 +24,7 @@ def APPNOTE(slug):
             f'<div><p>{text}</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
 
 
-def page(slug, title, description, kicker, h1, short, body, sources, headline, published=PUBLISHED, published_text=PUBLISHED_TEXT, guide=False, og_image=None):
+def page(slug, title, description, kicker, h1, short, body, sources, headline, published=PUBLISHED, published_text=PUBLISHED_TEXT, guide=False, og_image=None, modified=None):
     url = f"https://hael.app/{slug}/"
     ld = {
         "@context": "https://schema.org",
@@ -35,7 +35,7 @@ def page(slug, title, description, kicker, h1, short, body, sources, headline, p
         "url": url,
         "mainEntityOfPage": url,
         "datePublished": published,
-        "dateModified": published,
+        "dateModified": modified or published,
         "inLanguage": "en",
         "author": {"@type": "Organization", "@id": "https://hael.app/#org", "name": "KI-GEN Studios LLC"},
         "publisher": {"@type": "Organization", "@id": "https://hael.app/#org", "name": "KI-GEN Studios LLC",
@@ -251,7 +251,7 @@ USE_BODY = f"""
             <p>press begin. the ring fills as the hours pass, and beneath it are the time and the stretch of the fast you are in: the threshold, at hour six. each stretch has its own writing, so the words under the ring change as the fast goes on.</p>
 
             <h2>3. change the goal, or when it began</h2>
-            <p>under the ring are the goal and the time the fast will end. tap them to change either. if you forgot to press begin, move the start back to when you really stopped eating. it can go back up to seven days, but never into the fast before.</p>
+            <p>under the ring are the goal and the time the fast will end. tap either to change it: the start to the minute, the end in whole hours. if you forgot to press begin, move the start back to when you really stopped eating. it can go back up to three days, but never into the fast before. if a fast was ended by mistake and begun again within the hour, the ledger offers to combine the two into one.</p>
 
             <h2>4. long fasts</h2>
             <p>set a goal of forty-eight hours or more and hæl first shows a page saying that fasts this long should be medically supervised. it says so once, plainly, and leaves the choice with you.</p>
@@ -351,7 +351,7 @@ NOTES = [
          h1="how to use hæl",
          headline="How to use hæl, the fasting timer, step by step",
          short="turn the dial to the hours you want and press begin. the ring keeps time, and the words beneath it change with each stretch of the fast. change the goal or the start by tapping it; end the fast when you choose, and the ledger keeps it. the timer, the ledger and rest days are free.",
-         body=USE_BODY, sources=[], published="2026-11-02", published_text="november 2, 2026", guide=True),
+         body=USE_BODY, sources=[], published="2026-11-02", published_text="november 2, 2026", modified="2026-11-25", guide=True),
     dict(slug="cycle-syncing-fasting",
          title="Cycle Syncing Your Fasts in hæl: Phases and Hours | hæl",
          description="how hæl suggests fasting hours for each phase of the cycle, connects to Apple Health, and reads weight against it. and how it works without a cycle.",
