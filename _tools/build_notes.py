@@ -21,13 +21,38 @@ def APPNOTE(slug):
     ct, text = APPNOTES[slug]
     store = f"https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct={ct}&amp;mt=8"
     return (f'<aside class="appnote" aria-label="hæl"><img class="ai" src="/images/app/icon-day.png" width="56" height="56" alt="">\n'
-            f'<div><p>{text}</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
+            f'<div><p>{text} free to download, with fourteen days of the full witness free first.</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
 
+
+import html as _html, re as _re
+
+def _plain(fragment):
+    """Text of an HTML fragment: footnote marks and tags out, entities read."""
+    fragment = _re.sub(r"<sup>.*?</sup>", "", fragment, flags=_re.S)
+    return _html.unescape(_re.sub(r"<[^>]+>", "", fragment)).strip()
+
+def questions(body):
+    """The page's own questions and the paragraph that answers each: every
+    h2 that ends in a question mark, with the first paragraph after it."""
+    out = []
+    for q, a in _re.findall(r"<h2>([^<]*\?)</h2>\s*<p>(.*?)</p>", body, flags=_re.S):
+        q, a = _plain(q), _plain(a)
+        if q and a:
+            out.append((q[0].upper() + q[1:], a))
+    return out
+
+# The notes, in the order and the groups the hub shows them (/notes/).
+GROUPS = [
+    ("beginning", "fasting, and hæl, from the first day", ["intermittent-fasting-for-beginners", "how-to-use-hael", "cycle-syncing-fasting"]),
+    ("the cycle", "what the cycle does to hunger, weight and the hours", ["intermittent-fasting-menstrual-cycle", "weight-gain-before-period", "menstrual-cycle-moon"]),
+    ("conditions and life stages", "what research says for each, and what it doesn't", ["pmdd-intermittent-fasting", "pcos-intermittent-fasting", "endometriosis-intermittent-fasting", "intermittent-fasting-pregnancy-breastfeeding", "intermittent-fasting-menopause"]),
+    ("the research", "how much fasting research has studied women", ["intermittent-fasting-women-research"]),
+]
+GROUP_OF = {slug: name for name, _, slugs in GROUPS for slug in slugs}
 
 def page(slug, title, description, kicker, h1, short, body, sources, headline, published=PUBLISHED, published_text=PUBLISHED_TEXT, guide=False, og_image=None, modified=None):
     url = f"https://hael.app/{slug}/"
     ld = {
-        "@context": "https://schema.org",
         "@type": "Article",
         "@id": url + "#article",
         "headline": headline,
@@ -44,11 +69,23 @@ def page(slug, title, description, kicker, h1, short, body, sources, headline, p
     }
     if sources:
         ld["citation"] = [s["cite"] for s in sources]
+    group = GROUP_OF.get(slug)
+    ld["isPartOf"] = {"@type": "WebSite", "@id": "https://hael.app/#website"}
+    graph = [ld, {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "hæl", "item": "https://hael.app/"},
+        {"@type": "ListItem", "position": 2, "name": "the notes", "item": "https://hael.app/notes/"},
+        {"@type": "ListItem", "position": 3, "name": headline, "item": url}]}]
+    faq = questions(body)
+    if faq:
+        graph.append({"@type": "FAQPage", "@id": url + "#questions", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]})
+    ld = {"@context": "https://schema.org", "@graph": graph}
     src = "\n".join(f'    <li id="s{i}">{s["html"]}</li>' for i, s in enumerate(sources, 1))
     # The App Store box inside the text becomes the closing line, with Apple's badge.
     body = body.replace('<div class="aside">', '<div class="closing">').replace(
         f'<a class="download" href="{STORE}">hæl on the App Store</a>', shell.BADGE)
-    others = [(f"/{o['slug']}/", o["h1"] + " →") for o in NOTES if o["slug"] != slug]
+    same = [o for o in NOTES if o["slug"] != slug and GROUP_OF.get(o["slug"]) == GROUP_OF.get(slug)][:3]
+    others = [(f"/{o['slug']}/", o["h1"] + " →") for o in same] + [("/notes/", "all the notes →")]
     sources_html = (f"""<section class="sources" aria-labelledby="sources">
   <h2 id="sources">sources</h2>
   <ol>
@@ -381,3 +418,120 @@ for note in NOTES:
     d = ROOT / note["slug"]; d.mkdir(exist_ok=True)
     (d / "index.html").write_text(page(**note), encoding="utf-8")
     print("built", d / "index.html")
+
+
+# ---------------------------------------------------------------- the hub, about, llms.txt, sitemap
+BY_SLUG = {n["slug"]: n for n in NOTES}
+
+def first_sentence(text):
+    end = text.find(". ")
+    return text if end < 0 else text[:end + 1]
+
+def hub():
+    sections = []
+    items = []
+    for name, line, slugs in GROUPS:
+        entries = []
+        for slug in slugs:
+            n = BY_SLUG.get(slug)
+            if not n:
+                continue
+            items.append(f"https://hael.app/{slug}/")
+            entries.append(f'<li><a href="/{slug}/">{n["h1"]}</a><span>{first_sentence(n["description"])}</span></li>')
+        sections.append(f'<h2>{name}</h2>\n<p class="gline">{line}</p>\n<ul class="notes">\n' + "\n".join(entries) + "\n</ul>")
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": "https://hael.app/notes/#page", "url": "https://hael.app/notes/",
+         "name": "Notes on intermittent fasting, the menstrual cycle and women's health",
+         "description": HUB_DESCRIPTION, "inLanguage": "en",
+         "isPartOf": {"@type": "WebSite", "@id": "https://hael.app/#website"},
+         "about": ["Intermittent fasting", "Menstrual cycle", "Women's health"]},
+        {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i, "url": u} for i, u in enumerate(items, 1)]}]}
+    extra = f"""
+<style>.text ul.notes{{list-style:none;padding:0;margin:14px 0 34px}}.text ul.notes li{{padding:14px 0;margin:0;border-top:1px solid var(--rule)}}.text ul.notes li::before{{content:none}}.text ul.notes li:last-child{{border-bottom:1px solid var(--rule)}}.text ul.notes a{{font-size:21px;color:var(--ink);text-decoration:none}}.text ul.notes a:hover{{color:var(--rose)}}.text ul.notes span{{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--soft)}}.text p.gline{{font-style:italic;color:var(--soft);font-size:16px;margin-top:2px}}</style>
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=4)}
+</script>"""
+    meta = 'written by the maker of hæl, every claim sourced. <a href="/about/">how they\'re written</a>'
+    title = shell.title_block("the notes", "notes on fasting, the cycle and women's health", meta)
+    groups_html = "\n".join(sections)
+    body = f"""{title}
+<article class="text">
+<div class="short"><span>in short</span><p>{HUB_SHORT}</p></div>
+{groups_html}
+<p class="note">these notes explain what research says; they are not medical advice. if something about your body worries you, see a doctor.</p>
+</article>
+{shell.more([("/", "← hæl, the fasting timer"), ("/about/", "how these notes are written →")])}"""
+    return shell.page(head_html=shell.head(title="Notes on Intermittent Fasting and the Menstrual Cycle | hæl",
+                                           description=HUB_DESCRIPTION, path="/notes/", extra=extra),
+                      body=body, current="/notes/")
+
+HUB_DESCRIPTION = "sourced notes on intermittent fasting for women: the menstrual cycle, weight before a period, PMDD, PCOS, endometriosis, pregnancy, menopause, and what research has and hasn't studied."
+HUB_SHORT = ("short, sourced answers to what women ask about fasting. each note starts with the short answer, then what the studies found, how strong the evidence is, and who shouldn't fast. "
+             "they're written by the maker of hæl, a fasting timer for iPhone, and kept up to date as research changes.")
+
+def about():
+    body = f"""{shell.title_block("about", "how these notes are written", "the maker of hæl")}
+<article class="text">
+<div class="short"><span>in short</span><p>each note answers one question that women ask about fasting, with the short answer first and every claim linked to its source. none of it is medical advice, and none of it is written to sell anything.</p></div>
+<h2>who writes them</h2>
+<p>the notes are written by the maker of hæl, a fasting timer for iPhone made by KI-GEN Studios LLC. the maker isn't a doctor. that's why every claim points to the study, guideline or review it comes from, and why the notes say plainly where research is thin.</p>
+<h2>how they're sourced</h2>
+<ul>
+<li>peer-reviewed trials, systematic reviews and meta-analyses first; clinical guidelines from bodies such as the Endocrine Society, ACOG and the WHO; then reputable health organisations.</li>
+<li>each source is listed at the foot of the note, numbered where it's used, with a link to the original.</li>
+<li>when the evidence is small, short, or only in animals, the note says so, and says what it would take to know more.</li>
+<li>no claim is made that hæl does more than it does. hæl observes; it doesn't diagnose or treat anything.</li>
+</ul>
+<h2>how they're kept up to date</h2>
+<p>each note carries the date it was published and the date it last changed. when a new trial or guideline changes an answer, the note changes, and the date with it.</p>
+<h2>corrections</h2>
+<p>if something in a note is wrong or out of date, write to <a href="mailto:hello@hael.app">hello@hael.app</a>. corrections are made and dated.</p>
+<h2>what isn't here</h2>
+<p>there are no ads, no affiliate links, no tracking and no analytics on this site. the notes link to hæl on the App Store, and to nothing else that's sold.</p>
+</article>
+{shell.more([("/notes/", "all the notes →"), ("/", "← hæl, the fasting timer")])}"""
+    ld = {"@context": "https://schema.org", "@type": "AboutPage", "url": "https://hael.app/about/",
+          "name": "How the notes on hael.app are written", "isPartOf": {"@type": "WebSite", "@id": "https://hael.app/#website"},
+          "publisher": {"@type": "Organization", "@id": "https://hael.app/#org", "name": "KI-GEN Studios LLC"}}
+    extra = f"""
+<script type="application/ld+json">
+{json.dumps(ld, ensure_ascii=False, indent=4)}
+</script>"""
+    return shell.page(head_html=shell.head(title="How These Notes Are Written | hæl",
+                                           description="how the notes on hael.app are written and sourced: who writes them, what counts as evidence, how they're kept up to date, and how to send a correction.",
+                                           path="/about/", extra=extra), body=body, current="/about/")
+
+def llms():
+    lines = ["# hæl", "",
+             "> hæl (hael) is an intermittent fasting timer for iPhone, iPad and Apple Watch, shaped by the menstrual cycle. It suggests fasting hours for each phase of the cycle, reads morning weight against the same point of the last cycle, and writes a short passage for each stretch of a fast. No account, no ads, no server: records stay on the phone and in the user's own iCloud. Made by KI-GEN Studios LLC.", "",
+             "Key facts:",
+             "- Platform: iPhone, iPad, Apple Watch. App Store: https://apps.apple.com/app/id6778956802",
+             "- Price: the fasting timer, the ledger and rest days are free. The full witness (cycle-aware suggestions, the body ledger, weekly letters, monthly and seasonal readings) is $49.99 a year with fourteen days free first, $7.99 a month, or $129.99 once.",
+             "- Privacy: no account. Nothing about fasting, weight, the cycle or Apple Health leaves the phone. No ads, no tracking.",
+             "- Apple Health: reads period dates, weight and resting heart rate; can write period starts and weight. Fasts are not written to Health as workouts.",
+             "- Not medical advice: hæl observes; it does not diagnose or treat anything. It shows a medical-supervision note for fasts of 48 hours or more.", ""]
+    for name, line, slugs in GROUPS:
+        lines.append(f"## {name[0].upper() + name[1:]}")
+        for slug in slugs:
+            n = BY_SLUG.get(slug)
+            if n:
+                lines.append(f"- [{n['headline']}](https://hael.app/{slug}/): {n['short']}")
+        lines.append("")
+    lines += ["## About", "- [How these notes are written](https://hael.app/about/): sourcing, updates and corrections.",
+              "- [Privacy policy](https://hael.app/privacy/)", "- [Support](https://hael.app/support/)", ""]
+    return "\n".join(lines)
+
+def sitemap():
+    fixed = [("", "2026-11-29"), ("notes/", "2026-11-29"), ("about/", "2026-11-29"), ("privacy/", "2026-10-18"),
+             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-11-14")]
+    urls = fixed + [(n["slug"] + "/", n.get("modified") or n.get("published", PUBLISHED)) for n in NOTES]
+    body = "\n".join(f"    <url>\n        <loc>https://hael.app/{u}</loc>\n        <lastmod>{d}</lastmod>\n    </url>" for u, d in urls)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
+
+for d, text in (("notes", hub()), ("about", about())):
+    (ROOT / d).mkdir(exist_ok=True)
+    (ROOT / d / "index.html").write_text(text, encoding="utf-8")
+    print("built", ROOT / d / "index.html")
+(ROOT / "llms.txt").write_text(llms(), encoding="utf-8")
+(ROOT / "sitemap.xml").write_text(sitemap(), encoding="utf-8")
+print("built llms.txt, sitemap.xml")
