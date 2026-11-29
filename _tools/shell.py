@@ -13,7 +13,7 @@ CAMPAIGN = {"/weight-gain-before-period/": "article-water", "/intermittent-fasti
             "/cycle-syncing-fasting/": "guide-cycle", "/pmdd-intermittent-fasting/": "article-pmdd",
             "/pcos-intermittent-fasting/": "article-pcos", "/endometriosis-intermittent-fasting/": "article-endometriosis",
             "/intermittent-fasting-menopause/": "article-menopause", "/intermittent-fasting-women-research/": "article-research-gap",
-            "/menstrual-cycle-moon/": "article-moon", "/intermittent-fasting-pregnancy-breastfeeding/": "article-pregnancy", "/press/": "site-press", None: "site-404"}
+            "/menstrual-cycle-moon/": "article-moon", "/intermittent-fasting-pregnancy-breastfeeding/": "article-pregnancy", "/fasting-on-your-period/": "article-period", "/intermittent-fasting-birth-control/": "article-pill", "/intermittent-fasting-cortisol-women/": "article-cortisol", "/press/": "site-press", "/notes/": "site-notes", "/about/": "site-about", None: "site-404"}
 def store_link(current):
     ct = CAMPAIGN.get(current, "site-legal")
     return f"https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct={ct}&amp;mt=8"
@@ -66,6 +66,7 @@ footer span{margin-right:auto;letter-spacing:0;text-transform:none;font-style:it
 @media (max-width:760px){nav.top a.link{display:none}.title{padding-top:60px}.text{margin-top:44px}}"""
 
 FOOTER_LINKS = [
+    ("/notes/", "the notes"),
     ("/weight-gain-before-period/", "weight before a period"),
     ("/intermittent-fasting-menstrual-cycle/", "fasting and the cycle"),
     ("/intermittent-fasting-for-beginners/", "fasting for beginners"),
@@ -80,6 +81,10 @@ FOOTER_LINKS = [
     ("/privacy/", "privacy"),
     ("/terms/", "terms"),
     ("/consumer-health-data/", "health data"),
+    ("/fasting-on-your-period/", "fasting on your period"),
+    ("/intermittent-fasting-birth-control/", "fasting and the pill"),
+    ("/intermittent-fasting-cortisol-women/", "fasting and cortisol"),
+    ("/about/", "about these notes"),
     ("/press/", "press"),
     ("mailto:hello@hael.app", "contact"),
     ("/support/", "support"),
@@ -114,6 +119,7 @@ def head(*, title, description, path, og_type="website", og_title=None, extra=""
 <meta property="og:image:alt" content="{og_image_alt}">
 <meta property="og:site_name" content="hæl">
 <meta property="og:locale" content="en_US">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{description}">
@@ -128,7 +134,7 @@ def head(*, title, description, path, og_type="website", og_title=None, extra=""
 NAV = f"""<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="enso" viewBox="0 0 20 20"><path d="M10 2.2a7.8 7.8 0 1 1-6.9 4.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol></svg>
 <nav class="top" aria-label="Main"><div class="wrap">
   <a class="mark" href="/">hæl</a>
-  <a class="link" href="/#hours">the hours</a><a class="link" href="/#water">the water</a><a class="link" href="/#cycle">the cycle</a><a class="link" href="/#questions">questions</a>
+  <a class="link" href="/#hours">the hours</a><a class="link" href="/#water">the water</a><a class="link" href="/#cycle">the cycle</a><a class="link" href="/notes/">the notes</a><a class="link" href="/#questions">questions</a>
   <a class="bracket" href="{STORE}">download</a>
 </div></nav>"""
 

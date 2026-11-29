@@ -1,4 +1,26 @@
+# hael.app: every page is public and may be read, indexed and cited,
+# by search engines and by AI assistants alike.
 User-agent: *
+Allow: /
+
+# named, so there is no doubt
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: GPTBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
 Allow: /
 
 Sitemap: https://hael.app/sitemap.xml
