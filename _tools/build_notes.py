@@ -7,7 +7,7 @@ import json, pathlib, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import shell
-from notes import pmdd, pcos, endometriosis, menopause, moon, research_gap, pregnancy
+from notes import pmdd, pcos, endometriosis, menopause, moon, research_gap, pregnancy, newer
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 STORE = "https://apps.apple.com/app/id6778956802"
@@ -44,9 +44,9 @@ def questions(body):
 # The notes, in the order and the groups the hub shows them (/notes/).
 GROUPS = [
     ("beginning", "fasting, and hæl, from the first day", ["intermittent-fasting-for-beginners", "how-to-use-hael", "cycle-syncing-fasting"]),
-    ("the cycle", "what the cycle does to hunger, weight and the hours", ["intermittent-fasting-menstrual-cycle", "weight-gain-before-period", "menstrual-cycle-moon"]),
+    ("the cycle", "what the cycle does to hunger, weight and the hours", ["intermittent-fasting-menstrual-cycle", "fasting-on-your-period", "weight-gain-before-period", "intermittent-fasting-birth-control", "menstrual-cycle-moon"]),
     ("conditions and life stages", "what research says for each, and what it doesn't", ["pmdd-intermittent-fasting", "pcos-intermittent-fasting", "endometriosis-intermittent-fasting", "intermittent-fasting-pregnancy-breastfeeding", "intermittent-fasting-menopause"]),
-    ("the research", "how much fasting research has studied women", ["intermittent-fasting-women-research"]),
+    ("the research", "how much fasting research has studied women, and what it found", ["intermittent-fasting-women-research", "intermittent-fasting-cortisol-women"]),
 ]
 GROUP_OF = {slug: name for name, _, slugs in GROUPS for slug in slugs}
 
@@ -411,6 +411,13 @@ for mod, prefix in ((pmdd, "PMDD"), (pcos, "PCOS"), (endometriosis, "ENDO"),
     note["sources"] = [{"html": x["html"], "cite": x["cite"]} for x in getattr(mod, prefix + "_SOURCES")]
     note["published"], note["published_text"] = "2026-11-06", "november 6, 2026"
     note["og_image"] = f"/images/notes/{note['slug']}.png"
+    APPNOTES[note["slug"]] = app
+    NOTES.append(note)
+
+# Nov 29, 2026: the period, the pill, cortisol (_tools/notes/newer.py)
+for meta, body, sources, app in newer.NOTES:
+    note = dict(meta, body=body, sources=[{"html": x["html"], "cite": x["cite"]} for x in sources],
+                published="2026-11-29", published_text="november 29, 2026")
     APPNOTES[note["slug"]] = app
     NOTES.append(note)
 

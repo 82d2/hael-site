@@ -16,7 +16,9 @@ Key facts:
 
 ## The cycle
 - [Intermittent fasting and the menstrual cycle: what the evidence shows](https://hael.app/intermittent-fasting-menstrual-cycle/): small trials of daily fasting in women have mostly not found harm to reproductive hormones, but they are short and few. the real risk to the cycle is eating too little overall, which can stop periods. shorter fasts late in the cycle are a sensible choice; no study proves they're required.
+- [Can you fast on your period? What the research says](https://hael.app/fasting-on-your-period/): for most healthy women who already fast, yes. no trial has tested fasting during the period itself, but hunger tends to be lower then than in the week before it. the practical limits are painkillers, which are best taken with food, and heavy bleeding, which can leave you lightheaded. shorten the fast or rest when you need to.
 - [Why does weight go up before a period?](https://hael.app/weight-gain-before-period/): it is mostly water. hormones late in the cycle make the body hold extra fluid, adding about a pound on average, sometimes more. it peaks around the first day of the period and is gone about a week later. it isn't fat, and it isn't a setback.
+- [Intermittent fasting and birth control: what to know about the pill](https://hael.app/intermittent-fasting-birth-control/): fasting isn't known to make the pill less effective. take it at the same time every day with water, fasting or not. the real risk is being sick on a long fast, which can stop the pill being absorbed, and the combined pill stops ovulation, so fasting by the phases of the cycle doesn't apply to it.
 - [The moon and the menstrual cycle: what the research says](https://hael.app/menstrual-cycle-moon/): the moon's month is 29.53 days and the average cycle is a day or so shorter, so the two have long been linked. in the large studies, periods start at every phase: in 27,000 European cycles the most common phase held 13.1% of starts, against 12.5% by chance. small diary studies found runs near the full or new moon, mostly before 2010. no cause is known, and chance alone puts about half of starts within three days of one.
 
 ## Conditions and life stages
@@ -28,6 +30,7 @@ Key facts:
 
 ## The research
 - [intermittent fasting for women: what the research does and doesn't show](https://hael.app/intermittent-fasting-women-research/): women were often in fasting trials, but results were rarely reported by sex, and the menstrual cycle was rarely recorded. small trials in women found reproductive hormones mostly unchanged; the fear traces largely to a study in young rats. no trial has tested fasting by phase of the cycle. eating too little can stop periods, and some people shouldn't fast at all.
+- [Does intermittent fasting raise cortisol in women? What studies show](https://hael.app/intermittent-fasting-cortisol-women/): studies of daily fasting windows haven't found a consistent rise in cortisol, the body's stress hormone, though they are small and few in women. a two-day fast does act as a stress. adrenal fatigue isn't a recognised condition. the real risk is eating too little overall, which can stop periods.
 
 ## About
 - [How these notes are written](https://hael.app/about/): sourcing, updates and corrections.
