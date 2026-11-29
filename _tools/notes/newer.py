@@ -132,7 +132,7 @@ PILL_APPNOTE = ("article-pill", "hæl, a fasting timer for iPhone, works with a 
 
 PILL_NOTE = dict(
     slug="intermittent-fasting-birth-control",
-    title="Intermittent Fasting and Birth Control: The Pill and Fasting | hæl",
+    title="Intermittent Fasting and Birth Control: The Pill | hæl",
     description="does intermittent fasting affect the pill? taking it while fasting, being sick on a fast, and why cycle syncing works differently on hormonal birth control.",
     kicker="the pill",
     h1="intermittent fasting and birth control",

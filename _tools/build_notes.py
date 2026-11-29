@@ -472,7 +472,7 @@ def hub():
                                            description=HUB_DESCRIPTION, path="/notes/", extra=extra),
                       body=body, current="/notes/")
 
-HUB_DESCRIPTION = "sourced notes on intermittent fasting for women: the menstrual cycle, weight before a period, PMDD, PCOS, endometriosis, pregnancy, menopause, and what research has and hasn't studied."
+HUB_DESCRIPTION = "sourced notes on intermittent fasting for women: the cycle, the period, weight, the pill, PMDD, PCOS, endometriosis, pregnancy and menopause."
 HUB_SHORT = ("short, sourced answers to what women ask about fasting. each note starts with the short answer, then what the studies found, how strong the evidence is, and who shouldn't fast. "
              "they're written by the maker of hæl, a fasting timer for iPhone, and kept up to date as research changes.")
 

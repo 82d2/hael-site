@@ -81,6 +81,9 @@ FOOTER_LINKS = [
     ("/privacy/", "privacy"),
     ("/terms/", "terms"),
     ("/consumer-health-data/", "health data"),
+    ("/fasting-on-your-period/", "fasting on your period"),
+    ("/intermittent-fasting-birth-control/", "fasting and the pill"),
+    ("/intermittent-fasting-cortisol-women/", "fasting and cortisol"),
     ("/about/", "about these notes"),
     ("/press/", "press"),
     ("mailto:hello@hael.app", "contact"),
@@ -116,6 +119,7 @@ def head(*, title, description, path, og_type="website", og_title=None, extra=""
 <meta property="og:image:alt" content="{og_image_alt}">
 <meta property="og:site_name" content="hæl">
 <meta property="og:locale" content="en_US">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{og_title}">
 <meta name="twitter:description" content="{description}">
