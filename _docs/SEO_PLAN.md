@@ -64,3 +64,12 @@ Be found by the people already looking for something like hæl, in three places:
 - Paid ads. They burn money before the organic baseline is known.
 - Many thin articles. Two good pages beat twenty quick ones.
 - Health claims the app doesn't make. hæl observes; the site does too.
+
+## IndexNow (Nov 29, 2026)
+
+The site tells Bing (and the other IndexNow engines: Yandex, Seznam, Naver) about new or changed pages directly, so they don't wait for a crawl. Bing's index feeds ChatGPT search. The key file is `/773564aaa05db93f172e7eec3b55134d.txt` at the site root; it must stay published. After a change goes live, submit the changed URLs:
+
+```
+curl -s -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json' \
+  -d '{"host":"hael.app","key":"773564aaa05db93f172e7eec3b55134d","keyLocation":"https://hael.app/773564aaa05db93f172e7eec3b55134d.txt","urlList":["https://hael.app/notes/"]}'
+```
