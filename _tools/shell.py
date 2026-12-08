@@ -13,7 +13,7 @@ CAMPAIGN = {"/weight-gain-before-period/": "article-water", "/intermittent-fasti
             "/cycle-syncing-fasting/": "guide-cycle", "/pmdd-intermittent-fasting/": "article-pmdd",
             "/pcos-intermittent-fasting/": "article-pcos", "/endometriosis-intermittent-fasting/": "article-endometriosis",
             "/intermittent-fasting-menopause/": "article-menopause", "/intermittent-fasting-women-research/": "article-research-gap",
-            "/menstrual-cycle-moon/": "article-moon", "/intermittent-fasting-pregnancy-breastfeeding/": "article-pregnancy", "/fasting-on-your-period/": "article-period", "/intermittent-fasting-birth-control/": "article-pill", "/intermittent-fasting-cortisol-women/": "article-cortisol", "/press/": "site-press", "/notes/": "site-notes", "/about/": "site-about", None: "site-404"}
+            "/menstrual-cycle-moon/": "article-moon", "/intermittent-fasting-pregnancy-breastfeeding/": "article-pregnancy", "/fasting-on-your-period/": "article-period", "/intermittent-fasting-birth-control/": "article-pill", "/intermittent-fasting-cortisol-women/": "article-cortisol", "/press/": "site-press", "/get/": "share-link", "/notes/": "site-notes", "/about/": "site-about", None: "site-404"}
 def store_link(current):
     ct = CAMPAIGN.get(current, "site-legal")
     return f"https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct={ct}&amp;mt=8"
@@ -98,7 +98,7 @@ PITCH = "hæl is a cycle-aware intermittent fasting timer for iPhone. no account
 
 
 def head(*, title, description, path, og_type="website", og_title=None, extra="",
-         og_image="/og-image.png", og_image_alt="hæl · a fasting timer that observes instead of coaching."):
+         og_image="/images/share/hael.jpg", og_image_alt="hæl · a fasting timer that observes instead of coaching."):
     """Everything inside <head>. `path` is the page's address on the site,
     e.g. "/privacy/"; `extra` is page-specific markup such as structured data."""
     url = SITE + path

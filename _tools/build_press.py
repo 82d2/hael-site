@@ -38,7 +38,7 @@ BODY = f"""{shell.title_block("press", "press", "hæl · KI-GEN Studios")}
 <h2>for writers</h2>
 <ul>
     <li>the icon: <a href="/images/app/icon-day.png">day</a> and <a href="/images/app/icon-night.png">night</a></li>
-    <li>the preview image: <a href="/og-image.png">og-image.png</a></li>
+    <li>the preview image: <a href="/images/share/hael.jpg">hael.jpg</a></li>
     <li>how it works: <a href="/how-to-use-hael/">how to use hæl</a> and <a href="/cycle-syncing-fasting/">cycle syncing in hæl</a></li>
     <li>screenshots, questions, or anything else: <a href="mailto:hello@hael.app">hello@hael.app</a></li>
 </ul>

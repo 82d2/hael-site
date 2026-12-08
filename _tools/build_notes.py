@@ -530,7 +530,7 @@ def llms():
 
 def sitemap():
     fixed = [("", "2026-11-29"), ("notes/", "2026-11-29"), ("about/", "2026-11-29"), ("privacy/", "2026-10-18"),
-             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-11-14")]
+             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-11-14"), ("get/", "2026-12-08")]
     urls = fixed + [(n["slug"] + "/", n.get("modified") or n.get("published", PUBLISHED)) for n in NOTES]
     body = "\n".join(f"    <url>\n        <loc>https://hael.app/{u}</loc>\n        <lastmod>{d}</lastmod>\n    </url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
