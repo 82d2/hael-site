@@ -21,7 +21,7 @@ CSS = """
 .fd-days strong{display:block;font-weight:400;font-size:21px;line-height:1.4;color:var(--ink)}
 """
 DAYS = [
-    ("the first day", "the fourteen days begin when you choose the year in hæl. nothing is charged. if you keep a cycle, the ring takes the colour of its phase, and the phase suggests the hours."),
+    ("the first day", "the fourteen days begin when you choose the year in hæl. nothing is charged. if you keep a cycle, the ring takes the colour of its phase, and the phase suggests the hours. for someone new to fasting they start at twelve."),
     ("on monday", "a letter about the week you kept, with a question at the end."),
     ("the twelfth day", "hæl reads the days back to you. if notes are allowed, it also says that the year begins in two days."),
     ("up to a day before the end", "cancel in the App Store and nothing is charged. the timer stays free, and every fast you kept stays."),
