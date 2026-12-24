@@ -601,7 +601,6 @@ footer{padding-top:44px}
       <div class="one"><svg id="hers" viewBox="-130 -130 260 260" role="img" aria-label="twenty-eight days on hæl's ring, each bead sized by the hours its phase suggests"></svg><p class="rc">the hours each phase suggests</p></div>
     </div>
     <p class="line" id="psum" aria-live="polite"></p>
-    <p class="hint" id="ptip"></p>
   </div>
   <figcaption class="cap" style="justify-content:center"><span class="sc">fig. 5</span>one plan for the month, or the hours each phase suggests. touch a phase or a bead.</figcaption></figure>
   <div class="txt"><h2>the cycle, read.</h2><p>connect Apple Health or enter your last period, and the ring takes the colour of the phase. the phase suggests the hours, and the words follow it. if a cycle doesn’t apply to you, the ring keeps the hours alone.</p><a class="sc br more" href="/intermittent-fasting-menstrual-cycle/">read <i>the evidence</i></a></div>
@@ -974,13 +973,13 @@ lr.addEventListener('pointerdown',e=>{e.preventDefault();lr.setPointerCapture(e.
 lr.addEventListener('pointermove',e=>{if(touched==null)return;const n=nearest(e);if(n!==touched){touched=n;drawLedger();}});
 ['pointerup','pointercancel'].forEach(t=>lr.addEventListener(t,()=>{touched=null;drawLedger();}));
 $('day').addEventListener('input',ledger); whenNear(['lring','day'],ledger);
-const P={menstrual:['rgba(221,188,185,.5)','12–14','the period itself.','the hours this phase suggests: 12–14 hours.'],
- follicular:['rgba(226,207,198,.6)','16–18','from the period’s end to ovulation.','the hours this phase suggests: 16–18 hours.'],
- ovulation:['rgba(223,208,181,.5)','16–20','mid-cycle, a day or two.','the hours this phase suggests: 16–20 hours.'],
- luteal:['rgba(212,201,222,.5)','14–16','from ovulation until the next period.','the hours this phase suggests: 14–16 hours.']};
+const P={menstrual:['rgba(221,188,185,.5)','12–14','the period itself.'],
+ follicular:['rgba(226,207,198,.6)','16–18','from the period’s end to ovulation.'],
+ ovulation:['rgba(223,208,181,.5)','16–20','mid-cycle, a day or two.'],
+ luteal:['rgba(212,201,222,.5)','14–16','from ovulation until the next period.']};
 // a phase chosen by its button moves the bead to the phase's first full day; a bead chosen on the ring lights its phase
 const FIRST={menstrual:3,follicular:10,ovulation:14,luteal:21};
-function phase(p,fromBead){const v=P[p];$('psum').textContent=v[2];$('ptip').textContent=v[3];
+function phase(p,fromBead){const v=P[p];$('psum').textContent=v[2];
   document.querySelectorAll('.phases button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));
   if(!fromBead&&window.haelChoose)window.haelChoose(FIRST[p]);}
 window.haelPhase=phase;
@@ -1034,7 +1033,7 @@ const beads=[];
 function choose(d){const k=ph(d),a=angleOf(d),x=R*Math.cos(a),y=R*Math.sin(a),c=at(((d-0.5)+off)/L);
   halo.setAttribute('transform',`translate(${x} ${y})`);hglow.setAttribute('fill',`rgb(${c})`);hring.setAttribute('stroke',`rgb(${c.map(v=>Math.round(v*.8))})`);
   beads.forEach((b,i)=>{const on=i+1===d;b.setAttribute('fill',on?'#FBF6F1':b.dataset.c);b.setAttribute('stroke',on?'rgba(181,131,137,.75)':b.dataset.s);b.setAttribute('stroke-width',on?1.1:.9);});
-  big.textContent=hours[k];small.textContent='hours, typical here';tiny.textContent=`day ${d} · ${name[k]}`;
+  big.textContent=hours[k];small.textContent='hours, suggested';tiny.textContent=`day ${d} · ${name[k]}`;
   if(window.haelPhase)window.haelPhase(name[k],true);}
 window.haelChoose=choose;
 for(let d=1;d<=L;d++){const a=angleOf(d),k=ph(d),r=(mid[k]-10)*0.85,c=at(((d-0.5)+off)/L);
