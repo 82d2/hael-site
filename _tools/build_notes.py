@@ -27,7 +27,7 @@ def APPNOTE(slug):
                 f'<div><p>{text}</p></div></aside>')
     store = f"https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct={ct}&amp;mt=8"
     return (f'<aside class="appnote" aria-label="hæl"><img class="ai" src="/images/app/icon-day.png" width="56" height="56" alt="">\n'
-            f'<div><p>{text} the timer is free for good. the hours by phase and monday’s letter are in the full witness: fourteen days free, then by the year until cancelled.</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
+            f'<div><p>{text} the timer is free for good. the hours by phase and monday’s letter are in the full witness: <a href="/fourteen-days/">fourteen days free</a>, then by the year until cancelled.</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
 
 
 import html as _html, re as _re
@@ -536,7 +536,7 @@ def llms():
 
 def sitemap():
     fixed = [("", "2026-12-24"), ("notes/", "2026-11-29"), ("about/", "2026-11-29"), ("privacy/", "2026-10-18"),
-             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-12-24")]
+             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-12-24"), ("fourteen-days/", "2026-12-24")]
     urls = fixed + [(n["slug"] + "/", n.get("modified") or n.get("published", PUBLISHED)) for n in NOTES]
     body = "\n".join(f"    <url>\n        <loc>https://hael.app/{u}</loc>\n        <lastmod>{d}</lastmod>\n    </url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
