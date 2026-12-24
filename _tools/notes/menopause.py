@@ -241,7 +241,7 @@ MENO_BODY = f"""
             <h2>what if your periods are irregular, or have stopped?</h2>
             <p>then hours suggested for each phase of the cycle may not fit you. in the late transition, gaps of two months or more are part of the definition,{n(1)} and ovulation doesn't follow a calendar. no trial has tested fasting by phase in anyone, and in perimenopause there is nothing at all to go on. after menopause there is no cycle to follow.</p>
             <p>hæl counts the phase from the day your last period began and the cycle length it knows, which it keeps between 21 and 45 days. if a period comes later than that, it counts on as though a new cycle had begun, so until you enter the next period, the phase on screen is a guess. when gaps grow long, the guess is often wrong, and turning the cycle off is the more honest choice.</p>
-            <p>without a cycle, hæl doesn't invent one. the ledger draws the week by the moon, with your fasts as beads above it, and home shows the moon's phase under the dial. the moon is only a calendar there, a way to see a week at a glance; hæl makes no claim that it moves the body, or that it has anything to do with menopause.</p>
+            <p>without a cycle, hæl doesn't invent one. the ledger draws the week by the moon, with your fasts as beads above it, and home shows tonight's moon at the top of the page. the moon is only a calendar there, a way to see a week at a glance; hæl makes no claim that it moves the body, or that it has anything to do with menopause.</p>
 
             <h2>setting up hæl in perimenopause or after menopause</h2>
             <ol>
