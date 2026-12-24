@@ -193,12 +193,12 @@ MOON_BODY = f"""
 
             <h2>where the moon appears in hæl</h2>
             <ol>
-                <li>the ledger opens with the month by the moon. it is a ring of the month, with your fasts as beads where they began, filled where kept to the goal and hollow where set down, and the moon's four phases marked outside, where each fell. one line under it names the night of the longest fast, such as "the longest, thirty-six hours, kept as the moon waned."</li>
-                <li>in the ledger, each fast that crossed a night has a small mark of that night's moon beside it. VoiceOver reads it in words: "through the night, a waning moon."</li>
-                <li>if you don't keep a cycle, home shows the moon's four marks under the suggestion, new, waxing, full and waning, with tonight's drawn deepest, and one line beneath, such as "the return. a waning moon, thinning toward the new." choose "I don't keep one" on the first page, or turn off "track a cycle" in settings. if you keep a cycle, the cycle comes first and the marks aren't shown.</li>
+                <li>the ledger opens with this week: a row of seven days, your fasts as beads on a thread, and each night's moon beneath its day.</li>
+                <li>in the list beneath, each fast that crossed a night has a small mark of that night's moon beside it. VoiceOver reads it in words: "through the night, a waning moon."</li>
+                <li>if you don't keep a cycle, home shows tonight's moon at the top of the page. choose "I don't keep one" on the first page, or turn off "track a cycle" in settings. if you keep a cycle, the cycle comes first and the moon isn't shown there.</li>
                 <li>with the full witness, the film at the end of a fast draws the night's moon in its sky.</li>
             </ol>
-            <p>the timer, the ledger, the moon's marks, the month by the moon and rest days are free. <a href="/how-to-use-hael/">how to use hæl, step by step</a>.</p>
+            <p>the timer, the ledger, the moon on home, the week by the moon and rest days are free. <a href="/how-to-use-hael/">how to use hæl, step by step</a>.</p>
 
             <div class="aside">
                 <p>hæl keeps the moon where it belongs, in the sky over the nights you fasted. it makes no claim that the moon moves the body, suggests no fast by it, and keeps a day of rest as rest. there are no badges and no coaching.</p>
