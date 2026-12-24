@@ -658,8 +658,8 @@ footer{padding-top:44px}
       </div>
     </div>
     <button class="tapline" id="lopen">fold it again</button>
-  <figcaption class="cap" style="justify-content:center"><span class="sc">fig. 7</span>a monday letter, one of hæl’s own.</figcaption></figure>
-  <div class="txt"><h2>a letter on monday.</h2><p>the full witness writes to you each monday about the week you kept: a small poem, the week as a single image, and a question at the end. new readers without it have a letter once a month.</p><p>in the full witness there is a reading each month, another each season, and at the year’s end, the year.</p></div>
+  <figcaption class="cap" style="justify-content:center"><span class="sc">fig. 7</span>a sample monday letter, in hæl’s own lines.</figcaption></figure>
+  <div class="txt"><h2>a letter on monday.</h2><p>the full witness writes to you each monday about the week you kept: a small poem, the week as a single image, and a question at the end. new readers without it have one a month.</p><p>the readings arrive in full there too: one each month, another each season, and at the year’s end, the year.</p></div>
 </div></section>
 
 <div class="band" id="plates"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>viii. the plates</span></div></div>
@@ -1107,8 +1107,8 @@ if(wm){
   function words(){
     const i=shown;
     $('wmday').textContent=i===today?'today':i===today-1?'yesterday':DAYS[i];
-    $('wmline').innerHTML=i===today?'under way.':i<today?kept(i):'a day of the rhythm.';
-    $('wmunder').textContent=i===today?'since 7:41 pm yesterday.':i<today?F[i][1]:days[i].toLocaleString('en-US',{month:'long',day:'numeric'}).toLowerCase()+'.';
+    $('wmline').innerHTML=i===today?'under way.':i<today?F[i][0]+' hours':'a day of the rhythm.';
+    $('wmunder').textContent=i===today?'since 7:41 pm yesterday.':i<today?'kept to '+hourName(F[i][0])+'.':days[i].toLocaleString('en-US',{month:'long',day:'numeric'}).toLowerCase()+'.';
   }
   function draw(){
     while(wm.firstChild) wm.removeChild(wm.firstChild);

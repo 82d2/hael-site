@@ -194,7 +194,7 @@ MOON_BODY = f"""
             <h2>where the moon appears in hæl</h2>
             <ol>
                 <li>the ledger opens with this week: a row of seven days, your fasts as beads on a thread, and each night's moon beneath its day.</li>
-                <li>in the list beneath, each fast that crossed a night has a small mark of that night's moon beside it. VoiceOver reads it in words: "through the night, a waning moon."</li>
+                <li>in older weeks, each fast that crossed a night has a small mark of that night's moon beside it. VoiceOver reads it in words: "through the night, a waning moon."</li>
                 <li>if you don't keep a cycle, home shows tonight's moon at the top of the page. choose "I don't keep one" on the first page, or turn off "track a cycle" in settings. if you keep a cycle, the cycle comes first and the moon isn't shown there.</li>
                 <li>with the full witness, the film at the end of a fast draws the night's moon in its sky.</li>
             </ol>

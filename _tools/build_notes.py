@@ -304,10 +304,10 @@ USE_BODY = f"""
             <p>the ledger, at the foot of home, opens on this week: a thread with a bead for each day a fast ended, a pearl for the fast under way, and each night's moon beneath. touch a day to read it. under the week every fast is written in words, with the times it began and ended.</p>
 
             <h2>8. the rhythm</h2>
-            <p>in the ledger, press set a rhythm, then choose the days and one window for eating. the fast is the hours before the window opens. with notes on, hæl says when the window closes, and waits: no fast begins without a tap, and a night let pass leaves no mark. a rhythm can be changed or let go at any time, and it is free.</p>
+            <p>once a fast of an hour or more is in the ledger, press set a rhythm there, then choose the days and one window for eating. the fast is the hours before the window opens. with notes on, hæl says when the window closes, and waits: no fast begins without a tap, and a night let pass leaves no mark. a rhythm can be changed or let go at any time, and it is free.</p>
 
             <h2>9. notifications</h2>
-            <p>if you allow them, hæl sends a quiet line at some of a fast's hours, when it reaches its goal, and, with a rhythm set, when the window closes. there are no badges to earn and no reminders to do better.</p>
+            <p>if you allow them, hæl sends one quiet line for a fast's hour at most, and one when it reaches its goal. with a rhythm set, it says when the window closes, once more if the evening goes unanswered, and when the window opens. a letter is announced when it comes. there are no badges to earn and no reminders to do better.</p>
 
             <h2>10. the watch and the home screen</h2>
             <p>the watch shows the fast in progress, and widgets keep it on the home and lock screens. hæl also runs on iPad.</p>
