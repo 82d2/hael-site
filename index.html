@@ -50,9 +50,10 @@
                 "installUrl": "https://apps.apple.com/app/id6778956802",
                 "image": "https://hael.app/apple-touch-icon.png",
                 "screenshot": [
-                    "https://hael.app/images/active.webp",
-                    "https://hael.app/images/home.webp",
-                    "https://hael.app/images/body.webp"
+                    "https://hael.app/images/plates/plate-1.webp",
+                    "https://hael.app/images/plates/plate-2.webp",
+                    "https://hael.app/images/plates/plate-3.webp",
+                    "https://hael.app/images/plates/plate-7.webp"
                 ],
                 "offers": [
                     {
@@ -138,7 +139,7 @@
             "name": "does it work with Apple Health?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "yes, with your permission. hæl reads and writes period starts and weight, and reads resting heart rate for the weekly letter. fasts stay in the ledger and are never written to Health."
+                "text": "yes, with your permission. hæl reads and writes period starts and weight. fasts stay in the ledger and are never written to Health."
             }
         },
         {
@@ -289,7 +290,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 .season .rc{margin-top:8px;font-size:14px;font-style:italic;color:var(--soft)}
 .season .sbead{cursor:pointer}
 .season .read{margin-top:18px;min-height:1.6em;font-size:17px;color:var(--soft);text-align:center;transition:opacity .3s}
-.letterstage{position:relative;margin:30px auto 0;width:min(440px,92vw);height:336px;perspective:1800px;cursor:pointer;--H:112px}
+.letterstage{position:relative;margin:30px auto 0;width:min(440px,92vw);height:384px;perspective:1800px;cursor:pointer;--H:128px}
 .lift{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.33,0,.2,1)}
 .flap,.midp{position:absolute;left:0;right:0;height:var(--H)}
 .flap{transform-style:preserve-3d}
@@ -331,11 +332,10 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 .tapline{display:block;margin:16px auto 0;font-size:14px;font-style:italic;color:var(--rose);background:none;border:0;cursor:pointer;font-family:var(--serif)}
 @media (prefers-reduced-motion:reduce){.letterstage *{animation:none!important;transition:none!important}}
 .letterstage.rest *{animation:none!important}
-@media (max-width:480px){.letterstage{--H:124px;height:372px}.sheet{padding:24px 24px 0}}
-.sheet .lh{font-size:14px;font-style:italic;color:#A05C64}
-.sheet .ld{margin-top:4px;font-size:13px;font-style:italic;color:#9A918C}
-.sheet p{margin-top:14px;font-size:17px;line-height:1.6}
-.sheet .sig{margin-top:18px;font-style:italic;color:#9A918C;font-size:15px}
+@media (max-width:480px){.letterstage{--H:128px;height:384px}.sheet{padding:24px 24px 0}}
+.sheet p.lh{font-size:13px;font-style:italic;color:#7D746F}
+.sheet p{margin-top:11px;font-size:18px;line-height:1.3;color:#2F2A27}.sheet p.lh{margin-top:0}.sheet p .ros{color:#A05C64}.sheet p sup{font-size:11px;font-style:italic;color:#A05C64;margin-left:2px}
+.sheet p.sig{font-style:italic;color:#7D746F;font-size:15px}
 .cadence{margin:30px auto 0;max-width:30em;font-size:16px;font-style:italic;color:var(--muted)}
 /* fig. 4 and 5, live in their frames */
 .cyc{display:flex;flex-direction:column;align-items:center;padding:8px 0 6px}
@@ -351,7 +351,7 @@ footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;m
 .faq summary::-webkit-details-marker{display:none}
 .faq details p{margin-top:10px;font-size:16px;color:var(--soft);max-width:none}
 footer .row a{margin:0 2px}
-@media (max-width:420px){.letterstage{--H:128px;height:384px}.sheet{padding:22px 20px 0}.sheet p{font-size:15.5px;margin-top:11px}.sheet .sig{margin-top:14px}}
+@media (max-width:420px){.letterstage{--H:128px;height:384px}.sheet{padding:22px 20px 0}}
 .stagebg{position:relative;margin-top:64px;display:flex;justify-content:center}
 .stagebg::before{content:"";position:absolute;inset:8% 10% 0;background:radial-gradient(closest-side,rgba(239,214,190,.55),transparent);z-index:0}
 /* the device: Apple's iPhone 18 Pro bezel over a screen layer */
@@ -441,16 +441,26 @@ footer{padding-top:44px}
 .ros{font-style:normal;color:var(--rose)}
 .mglyph{width:13px;height:13px;vertical-align:-2px;margin-right:7px}
 .weekmoon{width:min(400px,100%);background:var(--paper);border:1px solid var(--rule);border-radius:28px;padding:30px 26px 24px;box-shadow:0 30px 60px -40px rgba(60,40,40,.35)}
-.wm-head{font-size:12.5px;font-style:italic;color:var(--muted)}
-.wm-chap{margin-top:22px;font-size:12px;font-style:italic;color:var(--rose)}
-.wm-title{margin-top:6px;font-size:23px;line-height:1.22;font-weight:300;color:var(--ink);min-height:2.5em}
-.wm-title sup{font-size:12px;font-style:italic;color:var(--rose);margin-left:2px}
-.wm-label{margin-top:22px;font-size:12px;font-style:italic;color:var(--rose)}
-#wmsvg{display:block;width:100%;height:auto;margin-top:8px;font-family:var(--serif)}
+.wm-head{font-size:13px;font-style:italic;color:var(--soft)}
+.wm-title{margin-top:20px;font-size:23px;line-height:1.22;font-weight:400;color:var(--ink)}
+.weekmoon{overflow:hidden;--pale:#E1D6D1;--lilac:#8E87A6}
+:root[data-theme=night] .weekmoon{--pale:#4A413D;--lilac:#A9A1C2}
+#wmsvg{display:block;width:100%;height:auto;margin-top:14px;font-family:var(--serif);overflow:visible}
 #wmsvg .col{cursor:pointer}
 #wmsvg .col:focus{outline:none}
 #wmsvg .col:focus-visible .hit{stroke:var(--rose);stroke-opacity:.5}
-.wm-line{margin-top:6px;text-align:center;font-size:14px;color:var(--soft);min-height:2.6em}
+.wm-words{margin-top:14px;min-height:78px}
+.wm-day{font-size:13.5px;font-style:italic;color:var(--rose)}
+.wm-line{margin-top:2px;font-size:20px;color:var(--ink)}
+.wm-line sup,.wm-rows sup{font-size:11.5px;font-style:italic;color:var(--rose);margin-left:3px}
+.wm-under{margin-top:2px;font-size:13.5px;font-style:italic;color:var(--soft)}
+.wm-rhythm{margin-top:10px;padding:13px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.wm-window{font-size:17px;color:var(--ink)}
+.wm-edit{font-size:14px;font-style:italic;color:#FBF6F1;background:#8A5A62;border-radius:999px;padding:7px 15px;white-space:nowrap}
+.wm-rows{list-style:none;margin:16px 0 0;padding:0}
+.wm-rows li{display:grid;grid-template-columns:82px 1fr;gap:8px;margin-top:12px}
+.wm-rows .d{font-size:13.5px;font-style:italic;color:var(--soft);padding-top:3px}
+.wm-rows .k{font-size:16.5px;color:var(--ink)}
 .filmframe{position:relative;width:min(340px,100%);aspect-ratio:393/680;border-radius:38px;overflow:hidden;color:#FBF6F1;box-shadow:0 40px 70px -40px rgba(30,20,40,.55);background:#3B3350;cursor:pointer}
 .fring{position:absolute;left:8%;width:84%;top:22%;height:auto;font-family:var(--serif)}
 .fmoon{position:absolute;right:26px;top:30px;width:22px;height:22px;transition:opacity .8s}
@@ -485,7 +495,7 @@ footer{padding-top:44px}
     <span class="orn"><svg><use href="#enso"/></svg><span class="hw">hæl</span><span class="sc">· a fasting companion</span></span>
     <h1 class="lead">a fasting timer that <em>observes</em> instead of <em>coaching</em>. shaped by your menstrual cycle and kept by the sky, it reads your weight against the season you are in, and writes a new page for every hour of the fast.</h1>
     <dl class="ledger" aria-label="the edition">
-      <div><dt>current edition</dt><dd>fifth, autumn 26</dd></div>
+      <div><dt>current edition</dt><dd>fifth II, winter 26</dd></div>
       <div><dt>next letter</dt><dd id="next">monday</dd></div>
       <div><dt>tonight</dt><dd id="tonight"><svg class="mglyph" id="tglyph" viewBox="-8 -8 16 16" aria-hidden="true"></svg><span id="tname">the moon</span></dd></div>
     </dl>
@@ -526,20 +536,20 @@ footer{padding-top:44px}
   </figure>
 </div>
 
-<div class="band" id="sky"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>i. the sky</span></div></div>
+<div class="band" id="ledger"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>i. the ledger</span></div></div>
 <section><div class="wrap pair">
   <figure class="live">
     <div class="weekmoon" id="weekmoon">
       <p class="wm-head">the ledger</p>
-      <p class="wm-chap" id="wmchap">this chapter, november.</p>
       <p class="wm-title" id="wmtitle"></p>
-      <p class="wm-label">this week, by the moon</p>
-      <svg id="wmsvg" viewBox="0 0 364 132" role="group" aria-label="this week, by the moon: the fasts as beads on a string, the moon of each night beneath"></svg>
-      <p class="wm-line" id="wmline" aria-live="polite"></p>
+      <svg id="wmsvg" viewBox="0 0 364 112" role="group" aria-label="this week on its thread: a bead for each day a fast ended, a pearl for the one under way, each night's moon beneath"></svg>
+      <div class="wm-words" aria-live="polite"><p class="wm-day" id="wmday"></p><p class="wm-line" id="wmline"></p><p class="wm-under" id="wmunder"></p></div>
+      <div class="wm-rhythm"><div><p class="wm-under">the eating window</p><p class="wm-window">noon to 8 pm</p></div><span class="wm-edit" aria-hidden="true">edit the rhythm</span></div>
+      <ol class="wm-rows" id="wmrows" aria-label="the last three fasts"></ol>
     </div>
-    <figcaption class="cap"><span class="sc">fig. 2</span>this week, with the moons of these nights, from this browser’s clock. touch a day to keep a fast.</figcaption>
+    <figcaption class="cap"><span class="sc">fig. 2</span>a sample week, on this browser’s clock, with the moons of these nights. touch a day to read it.</figcaption>
   </figure>
-  <div class="txt"><h2>the week, by the moon.</h2><p>hæl keeps time with the sky, worked out on the phone from the time zone alone: no location asked, nothing sent. the hour is named as the sky has it, first light, the day, dusk, the small hours. the moon is drawn over the nights the fasts cross, and the ledger opens on the week by the moon.</p><p class="aside">the moon is the sky’s calendar here, never a reading of the body. without a cycle, the new and the full moon can be kept as a practice.</p><a class="sc br more" href="/menstrual-cycle-moon/">read <i>what the research says</i></a></div>
+  <div class="txt"><h2>your fasts, in words.</h2><p>the week runs along a thread, a bead for each day a fast ended and a pearl for the one under way, so it is seen at a glance. beneath it every fast is written in words, with the times it began and ended.</p><p>there is a rhythm, for whoever wants one: choose the days and one window for eating, and the fast is the hours before it opens. with notes on, hæl says when the window closes, and waits. no fast begins without a tap, and a night let pass leaves no mark.</p><p class="aside" id="sky">hæl keeps time with the sky, worked out on the phone from the time zone alone: no location asked, nothing sent. the moon is the sky’s calendar here, never a reading of the body.</p><a class="sc br more" href="/menstrual-cycle-moon/">read <i>what the research says</i></a></div>
 </div></section>
 
 <div class="band" id="film"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>ii. the film</span></div></div>
@@ -563,7 +573,7 @@ footer{padding-top:44px}
     </div>
     <figcaption class="cap"><span class="sc">fig. 3</span>a fast begun at seven in the evening, tonight’s moon over its nights. choose the hours to watch it again.</figcaption>
   </figure>
-  <div class="txt"><h2>every fast, a few seconds of film.</h2><p>when a fast ends, the ring draws itself round through the hours it kept, in the sky they were kept under: the evening, the night and its moon, first light. a few seconds, a little longer for a long fast. then a page stays, the date spelled out, the hours witnessed.</p><p class="aside">a first fast can wait for the evening: chosen in the first entry, it waits on the ring until the hour comes.</p></div>
+  <div class="txt"><h2>every fast, a few seconds of film.</h2><p>when a fast ends, the ring draws itself round through the hours it kept, in the sky they were kept under: the evening, the night and its moon, first light. a few seconds, a little longer for a long fast. then a page stays, the date spelled out, the hours witnessed.</p><p class="aside">a first fast can wait for the evening: chosen in the first entry, it waits on home until the hour comes, and begins with a tap.</p></div>
 </div></section>
 
 <div class="band" id="water"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>iii. the water</span></div></div>
@@ -601,7 +611,7 @@ footer{padding-top:44px}
 <div class="band" id="hours"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>v. the hours</span></div></div>
 <section><div class="wrap">
   <div class="txt" style="max-width:640px"><h2>eight names for the hours of a fast.</h2>
-  <p>each stretch of the fast keeps the name the canonical hours gave it, from lauds to vigil, and the page beneath the ring is written for the one you are in.</p></div>
+  <p>each stretch of the fast keeps the name the canonical hours gave it, from lauds to vigil, and the page beneath the ring is written for the one you are in. between fasts, home names the hour as the sky has it: first light, the day, dusk, the small hours.</p></div>
   <ol class="hours" id="harches"></ol>
 </div></section>
 
@@ -650,28 +660,30 @@ footer{padding-top:44px}
       </div>
     </div>
     <button class="tapline" id="lopen">fold it again</button>
-  <figcaption class="cap" style="justify-content:center"><span class="sc">fig. 7</span>a monday letter, from hæl’s own sample.</figcaption></figure>
-  <div class="txt"><h2>a letter on monday.</h2><p>the full witness writes to you each monday about the week you kept. each month, a reading. each season, another. and at the year’s end, the year.</p></div>
+  <figcaption class="cap" style="justify-content:center"><span class="sc">fig. 7</span>a sample monday letter, in hæl’s own lines.</figcaption></figure>
+  <div class="txt"><h2>a letter on monday.</h2><p>the full witness writes to you each monday about the week you kept: a small poem, the week as a single image, and a question at the end. new readers without it have one a month.</p><p>the readings arrive in full there too: one each month, another each season, and at the year’s end, the year.</p></div>
 </div></section>
 
 <div class="band" id="plates"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>viii. the plates</span></div></div>
 <section class="platesec"><div class="wrap">
-  <div class="txt" style="max-width:640px"><h2>the fifth edition, in six plates.</h2><p>the pages of the App Store, from the fifth edition’s own screens.</p></div>
+  <div class="txt" style="max-width:640px"><h2>the fifth edition, in eight plates.</h2><p>the pages of the App Store, from the fifth edition’s own screens.</p></div>
 </div>
-<div class="plates" tabindex="0" role="region" aria-label="the six plates">
-  <figure><img src="/images/plates/plate-1.webp" width="600" height="1304" loading="lazy" decoding="async" alt="fasting, in step with the cycle: the fast's ring at fourteen hours, and the line beneath it"><figcaption><span class="sc">pl. i</span>the fast</figcaption></figure>
-  <figure><img src="/images/plates/plate-2.webp" width="600" height="1304" loading="lazy" decoding="async" alt="the week, by the moon: the ledger with three fasts and the moon of each night"><figcaption><span class="sc">pl. ii</span>the ledger</figcaption></figure>
-  <figure><img src="/images/plates/plate-3.webp" width="600" height="1304" loading="lazy" decoding="async" alt="every fast, a film: the film at five hours, under the moon"><figcaption><span class="sc">pl. iii</span>the film</figcaption></figure>
-  <figure><img src="/images/plates/plate-4.webp" width="600" height="1304" loading="lazy" decoding="async" alt="on monday, a letter: the week, the moon new, and one question"><figcaption><span class="sc">pl. iv</span>the letters</figcaption></figure>
-  <figure><img src="/images/plates/plate-5.webp" width="600" height="1304" loading="lazy" decoding="async" alt="a quiet voice, not a coach: hæl's notes on the lock screen"><figcaption><span class="sc">pl. v</span>the voice</figcaption></figure>
-  <figure><img src="/images/plates/plate-6.webp" width="600" height="1304" loading="lazy" decoding="async" alt="the first fast can begin tonight: the ring as it runs"><figcaption><span class="sc">pl. vi</span>tonight</figcaption></figure>
+<div class="plates" tabindex="0" role="region" aria-label="the eight plates">
+  <figure><img src="/images/plates/plate-1.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="a fasting timer that reads like a book about you: the ring at fourteen hours, and the lines beneath it"><figcaption><span class="sc">pl. i</span>the fast</figcaption></figure>
+  <figure><img src="/images/plates/plate-2.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="fasting, in step with your cycle: the colours and the hours come with the full witness, hæl's paid edition"><figcaption><span class="sc">pl. ii</span>the cycle</figcaption></figure>
+  <figure><img src="/images/plates/plate-3.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="on monday, a letter for you: your week, read back, in the full witness, hæl's paid edition"><figcaption><span class="sc">pl. iii</span>the letter</figcaption></figure>
+  <figure><img src="/images/plates/plate-4.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="every fast, a road out and home: the lines of a fast, from its beginning to its end"><figcaption><span class="sc">pl. iv</span>the road</figcaption></figure>
+  <figure><img src="/images/plates/plate-5.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="an old story kept beside yours: persephone, ungnyeo, penelope, the selkie and inanna, in the full witness, hæl's paid edition"><figcaption><span class="sc">pl. v</span>the stories</figcaption></figure>
+  <figure><img src="/images/plates/plate-6.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="a quiet voice, not a coach: hæl's notes on the lock screen"><figcaption><span class="sc">pl. vi</span>the voice</figcaption></figure>
+  <figure><img src="/images/plates/plate-7.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="your fasts, in words: the week on its thread, and each fast with its times"><figcaption><span class="sc">pl. vii</span>the ledger</figcaption></figure>
+  <figure><img src="/images/plates/plate-8.webp?v=52" width="600" height="1304" loading="lazy" decoding="async" alt="your first fast can begin tonight: no account, no ads"><figcaption><span class="sc">pl. viii</span>tonight</figcaption></figure>
 </div></section>
 
 <div class="band" id="opens"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>ix. the full witness</span></div></div>
 <section><div class="wrap">
   <div class="txt" style="max-width:680px;margin:0 auto;text-align:center"><h2>the first fast can begin <em class="ros">tonight</em>.</h2></div>
   <ol class="steps">
-    <li><span class="k">i.</span><span>begin with the practice: the timer, the log, the daily greeting, rest days, the hour and the moon. free and complete, for good.</span></li>
+    <li><span class="k">i.</span><span>begin with the practice: the timer, the ledger, the rhythm, the daily greeting, rest days, the hour and the moon. free and complete, for good.</span></li>
     <li><span class="k">ii.</span><span>the full witness, by the year, with <a class="ros" style="text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px" href="/fourteen-days/">fourteen days free</a> first, or by the month. it renews until cancelled, any time, in the App Store.</span></li>
     <li><span class="k">iii.</span><span>or once, for good, from settings. whichever way, everything kept stays.</span></li>
     <li class="end" style="display:block;border:0"><div class="marks" style="justify-content:center"><a href="https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct=site-begin&amp;mt=8"><img src="/images/app-store-badge.svg" width="135" height="45" alt="Download on the App Store"></a><img class="ah" src="/images/works-with-apple-health.svg" width="144" height="40" alt="Works with Apple Health"></div></li>
@@ -682,14 +694,14 @@ footer{padding-top:44px}
 <section><div class="wrap index">
   <div class="txt"><h2>nothing asked of you.</h2><p class="lines" style="text-align:left">no account. no ads.<br>no coaching. no celebration.</p><p>what you write lives on your phone, in your own iCloud, and in Apple Health. no server of ours ever sees it.</p></div>
   <ol>
-    <li><span class="ro">i.</span><a href="#sky">the sky</a></li>
+    <li><span class="ro">i.</span><a href="#ledger">the ledger</a></li>
     <li><span class="ro">ii.</span><a href="#film">the film</a></li>
     <li><span class="ro">iii.</span><a href="#water">the water</a></li>
     <li><span class="ro">iv.</span><a href="#cycle">the cycle</a><sup>4</sup></li>
     <li><span class="ro">v.</span><a href="#hours">the hours</a><sup>8</sup></li>
     <li><span class="ro">vi.</span><a href="#page">the page</a><sup>114</sup></li>
     <li><span class="ro">vii.</span><a href="#letters">the letters</a><sup>52</sup></li>
-    <li><span class="ro">viii.</span><a href="#plates">the plates</a><sup>6</sup></li>
+    <li><span class="ro">viii.</span><a href="#plates">the plates</a><sup>8</sup></li>
     <li><span class="ro">ix.</span><a href="#opens">the full witness</a></li>
     <li><span class="ro">x.</span><a href="#questions">questions</a><sup>7</sup></li>
   </ol>
@@ -701,7 +713,7 @@ footer{padding-top:44px}
     <details><summary>is there a free trial?</summary><p>yes. the year begins with fourteen days at no cost for new subscribers. cancel in the App Store at least a day before they end and nothing is charged. the timer stays free either way, and everything you kept stays.</p></details>
     <details><summary>does hæl work without a period, or on birth control?</summary><p>yes. cycle tracking can be turned off in settings, and then the ring keeps the hours alone and the body ledger compares each morning with this time last month instead of with the cycle.</p></details>
     <details><summary>is it a subscription?</summary><p>the fasting timer is free and complete, for good. the full witness, which reads the cycle and the body over time, is a plan: $49.99 a year, with fourteen days free first, or $7.99 a month, renewing until cancelled, any time, in the App Store. or once, for good, $129.99, in settings.</p></details>
-    <details><summary>does it work with Apple Health?</summary><p>yes, with your permission. hæl reads and writes period starts and weight, and reads resting heart rate for the weekly letter. fasts stay in the ledger and are never written to Health.</p></details>
+    <details><summary>does it work with Apple Health?</summary><p>yes, with your permission. hæl reads and writes period starts and weight. fasts stay in the ledger and are never written to Health.</p></details>
     <details><summary>where does my data go?</summary><p>to your phone, your own iCloud, and Apple Health. there is no account and no server of ours. usage counts go to TelemetryDeck under an install ID, never what you wrote, and purchases are checked through RevenueCat; neither sees your records.</p></details>
     <details><summary>does it run on Apple Watch and iPad?</summary><p>yes. the watch shows the fast in progress, widgets keep it on the home and lock screens, and the app runs on iPad.</p></details>
     <details><summary>is hæl medical advice?</summary><p>no. it observes; it does not diagnose, treat, or prescribe. fasts beyond forty-eight hours should be medically supervised, and hæl says so each time. settings links to eating disorder support.</p></details>
@@ -713,12 +725,12 @@ footer{padding-top:44px}
   <svg class="seal" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="var(--rule)" stroke-width="1"/><circle cx="30" cy="30" r="23" fill="none" stroke="var(--blush)" stroke-width="1.4"/><text x="30" y="37" text-anchor="middle" style="font:300 20px var(--serif);fill:var(--rose)">æ</text></svg>
   <span class="sc" style="color:var(--soft)">for iPhone, iPad and Apple Watch · kept on your phone, never on a server of ours</span>
   <nav class="fmenu" aria-label="Footer">
-    <div><span class="sc">the practice</span><a href="#sky">the sky</a><a href="#film">the film</a><a href="#hours">the hours</a><a href="#page">the page</a><a href="#water">the water</a><a href="#cycle">the cycle</a><a href="#letters">the letters</a></div>
+    <div><span class="sc">the practice</span><a href="#ledger">the ledger</a><a href="#sky">the sky</a><a href="#film">the film</a><a href="#hours">the hours</a><a href="#page">the page</a><a href="#water">the water</a><a href="#cycle">the cycle</a><a href="#letters">the letters</a></div>
     <div><span class="sc">the full witness</span><a href="#opens">the year, the month, once</a><a href="#plates">the plates</a><a href="#questions">questions</a><a href="https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct=site-footer&amp;mt=8">on the App Store</a></div>
     <div><span class="sc">reading</span><a href="/notes/">all the notes</a><a href="/fasting-on-your-period/">fasting on your period</a><a href="/intermittent-fasting-birth-control/">fasting and the pill</a><a href="/intermittent-fasting-cortisol-women/">fasting and cortisol</a><a href="/weight-gain-before-period/">weight before a period</a><a href="/intermittent-fasting-menstrual-cycle/">fasting and the cycle</a><a href="/intermittent-fasting-for-beginners/">fasting for beginners</a><a href="/pmdd-intermittent-fasting/">PMDD and fasting</a><a href="/pcos-intermittent-fasting/">PCOS and fasting</a><a href="/endometriosis-intermittent-fasting/">endometriosis and fasting</a><a href="/intermittent-fasting-menopause/">menopause and fasting</a><a href="/intermittent-fasting-pregnancy-breastfeeding/">pregnancy and fasting</a><a href="/intermittent-fasting-women-research/">the research gap</a><a href="/menstrual-cycle-moon/">the moon and the cycle</a><a href="/how-to-use-hael/">how to use hæl</a><a href="/cycle-syncing-fasting/">cycle syncing in hæl</a></div>
     <div><span class="sc">the house</span><a href="/privacy/">privacy</a><a href="/terms/">terms</a><a href="/consumer-health-data/">health data</a><a href="/about/">about the notes</a><a href="/press/">press</a><a href="/support/">support</a><a href="mailto:hello@hael.app">write to us</a></div>
   </nav>
-  <div class="row sc"><span>© 2026 KI-GEN Studios LLC</span><span>fifth edition · autumn 2026</span></div>
+  <div class="row sc"><span>© 2026 KI-GEN Studios LLC</span><span>fifth edition II · winter 2026</span></div>
 </div></footer>
 
 <script>
@@ -1037,7 +1049,7 @@ hers.appendChild(halo);
 hers.insertBefore(halo,beads[0]);
 choose(TODAY);
 // the letter: one sheet across three panels, open at rest; it folds in thirds and opens again
-const body=`<p class="lh">monday, october 26</p><p class="ld">the week of october 19 to 25</p><p>four fasts this week, the longest 36 hours on thursday. one more than last week.</p><p>one day, rested. the practice includes this too.</p><p>weight up slightly, likely water and likely temporary. luteal fasts tend to hold.</p><p class="sig">the witness</p>`;
+const body=`<p class="lh">sealed sunday, at 11:40 pm</p><p>the days longer<br>by a little.</p><p>five fasts, bells<br>across the valley,<br><span class="ros">the longest</span><br>to compline<sup>20h</sup>.</p><p>the follicular days,<br>a kite up.</p><p><em>one word for it?</em></p><p class="sig">with sincerity,<br>the witness</p>`;
 document.querySelectorAll('#letter .sheet').forEach(sh=>sh.innerHTML=body);
 const stage=document.getElementById('letter'),btn=document.getElementById('lopen');
 const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1057,7 +1069,7 @@ stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventD
 });
 </script>
 <script>
-// The fifth edition: the sky (the week by the moon, tonight's moon) and the film.
+// The fifth edition: the ledger's week, tonight's moon, and the film.
 // The moon is worked out here from this browser's clock, as the app works it
 // out on the phone: a calendar, never a reading of the body.
 (()=>{
@@ -1084,44 +1096,42 @@ const now=new Date(), tonight=new Date(now); tonight.setHours(22,0,0,0);
 const tp=phase(tonight);
 if($('tglyph')){glyph($('tglyph'),tp);$('tname').textContent=moonName(tp);}
 
-// ── i. the sky: this week, by the moon ──
+// ── i. the ledger: the week on its thread, as the app draws it (ThreadWeek) ──
 const wm=$('wmsvg');
 if(wm){
   const today=(now.getDay()+6)%7, monday=new Date(now); monday.setHours(0,0,0,0); monday.setDate(monday.getDate()-today);
-  const nights=[...Array(7)].map((_,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);d.setHours(22,0,0,0);return d;});
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(monday);d.setDate(d.getDate()+i);d.setHours(22,0,0,0);return d;});
   const DAYS=['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
-  const sample=[16,0,18,14,0,16,0];
-  const fasts=sample.map((h,i)=>i<today||(i===today&&today<2)?h:0);
-  $('wmchap').textContent='this chapter, '+now.toLocaleString('en-US',{month:'long'}).toLowerCase()+'.';
-  const X=i=>26+i*52;
+  // a sample week, each fast on the day it ended: its hours, and its times
+  const F=[[16,'7:10 pm sunday to 11:20 am.'],[14,'7 pm monday to 9 am.'],[16,'7:30 pm tuesday to 11:50 am.'],[18,'7:45 pm wednesday to 2 pm.'],[16,'8 pm thursday to noon.'],[16,'7:30 pm friday to 11:40 am.'],[16,'8:15 pm saturday to 12:30 pm.']];
+  const kept=i=>'kept to '+hourName(F[i][0])+'<sup>'+F[i][0]+'h</sup>', X=i=>26+i*52;
+  let shown=today;
+  function words(){
+    const i=shown;
+    $('wmday').textContent=i===today?'today':i===today-1?'yesterday':DAYS[i];
+    $('wmline').innerHTML=i===today?'under way.':i<today?F[i][0]+' hours':'a day of the rhythm.';
+    $('wmunder').textContent=i===today?'since 7:41 pm yesterday.':i<today?'kept to '+hourName(F[i][0])+'.':days[i].toLocaleString('en-US',{month:'long',day:'numeric'}).toLowerCase()+'.';
+  }
   function draw(){
     while(wm.firstChild) wm.removeChild(wm.firstChild);
-    const kept=fasts.map((h,i)=>h?i:-1).filter(i=>i>=0);
-    const L=Math.max(0,...fasts), li=fasts.indexOf(L);
-    if(kept.length>1) el('line',{x1:X(kept[0]),x2:X(kept[kept.length-1]),y1:50,y2:50,stroke:'var(--blush)','stroke-width':1.4},wm);
-    fasts.forEach((h,i)=>{
-      const g=el('g',{class:'col'},wm), future=i>today;
-      el('rect',{class:'hit',x:X(i)-25,y:0,width:50,height:128,rx:10,fill:'transparent',stroke:'transparent'},g);
-      el('text',{x:X(i),y:16,'text-anchor':'middle','font-size':12,'font-style':'italic',fill:'var(--muted)'},g).textContent='mtwtfss'[i];
-      if(h){
-        if(i===li&&kept.length) el('circle',{cx:X(i),cy:50,r:9,fill:'none',stroke:'var(--rose)','stroke-opacity':.6,'stroke-width':1},g);
-        el('circle',{cx:X(i),cy:50,r:5,fill:'var(--rose)'},g);
-      } else el('circle',{cx:X(i),cy:50,r:future?3:4,fill:'var(--paper)',stroke:future?'var(--rule)':'var(--muted)','stroke-opacity':future?1:.6,'stroke-width':1},g);
-      const m=el('svg',{x:X(i)-8,y:76,width:16,height:16,viewBox:'-8 -8 16 16',style:'color:var(--soft)'},g); glyph(m,phase(nights[i]));
-      if(i===today) el('text',{x:X(i),y:112,'text-anchor':'middle','font-size':11,'font-style':'italic',fill:'var(--rose)'},g).textContent='tonight';
-      if(!future){
-        g.setAttribute('tabindex','0');g.setAttribute('role','button');
-        g.setAttribute('aria-label',DAYS[i]+(h?', a fast of '+spell(h)+' hours':', no fast')+', '+moonName(phase(nights[i])));
-        const step=()=>{const o=[0,14,16,18];fasts[i]=o[(o.indexOf(fasts[i])+1)%o.length];draw();const n=wm.querySelectorAll('.col')[i];n&&n.focus();};
-        g.addEventListener('click',step);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();step();}});
-      }
+    // one thread, from the page's edge to the pearl
+    el('line',{x1:-40,x2:X(today),y1:56,y2:56,stroke:'var(--blush)','stroke-width':1.6},wm);
+    days.forEach((d,i)=>{
+      const g=el('g',{class:'col',tabindex:'0',role:'button','aria-pressed':i===shown,'aria-label':DAYS[i]+(i===today?', a fast under way':i<today?', a fast of '+spell(F[i][0])+' hours':', a day of the rhythm')+', '+moonName(phase(d))},wm), on=i===shown;
+      el('rect',{class:'hit',x:X(i)-25,y:0,width:50,height:106,rx:10,fill:'transparent',stroke:'transparent'},g);
+      el('text',{x:X(i),y:18,'text-anchor':'middle','font-size':on?18:15,'font-style':'italic',fill:on?'var(--ink)':'var(--soft)'},g).textContent='mtwtfss'[i];
+      if(i===today){
+        el('circle',{cx:X(i),cy:56,r:9,fill:'var(--blush)','fill-opacity':.32},g);
+        el('circle',{cx:X(i),cy:56,r:6,fill:'#FDFBF9',stroke:'#B58389','stroke-opacity':.8,'stroke-width':.9},g);
+      } else el('circle',{cx:X(i),cy:56,r:8.5,fill:i<today?'var(--rose)':'var(--pale)'},g);
+      const m=el('svg',{x:X(i)-6,y:80,width:12,height:12,viewBox:'-8 -8 16 16',style:'color:var(--lilac)'+(i>today?';opacity:.6':'')},g); glyph(m,phase(d));
+      const touch=()=>{shown=i;draw();words();const n=wm.querySelectorAll('.col')[i];n&&n.focus({preventScroll:true});};
+      g.addEventListener('click',touch);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();touch();}});
     });
-    const n=kept.length, t=$('wmtitle');
-    if(!n) t.textContent='nothing kept yet this week.';
-    else t.innerHTML=(n===1?'one fast this week, kept to ':spell(n)+' fasts this week, the longest kept to ')+hourName(L)+'<sup>'+L+'h</sup>.';
-    $('wmline').textContent=n?'the longest, '+spell(L)+' hours, kept '+moonUnder(phase(nights[li]))+'.':'tonight, '+moonName(tp)+'.';
   }
-  draw();
+  $('wmtitle').textContent=today===0?'the week is still open.':spell(today)+(today===1?' fast this week.':' fasts this week.');
+  $('wmrows').innerHTML=[1,2,3].map(n=>(today-n+7)%7).map(i=>'<li><span class="d">'+DAYS[i]+'</span><span><span class="k">'+kept(i)+'</span><p class="wm-under">'+F[i][1]+'</p></span></li>').join('');
+  draw();words();
 }
 
 // ── ii. the film ──

@@ -1,7 +1,7 @@
 """hael.app/fourteen-days/: what the fourteen free days open, and how they go.
 Nothing to fill in and nothing kept. The plates are the App Store's own.
-Every claim is true of 5.1.6, the version in the App Store; the twelve days
-are TrialReading."""
+Every claim follows the app: hæl's note two days before the year begins is
+NotificationManager's trialClosing, the twelve days are TrialReading."""
 import pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import shell
@@ -21,17 +21,18 @@ CSS = """
 .fd-days strong{display:block;font-weight:400;font-size:21px;line-height:1.4;color:var(--ink)}
 """
 DAYS = [
-    ("the first day", "the fourteen days begin when you choose the year in hæl. nothing is charged. if you keep a cycle, the ring takes the colour of its phase, and the phase suggests the hours."),
+    ("the first day", "the fourteen days begin when you choose the year in hæl. nothing is charged. if you keep a cycle, the ring takes the colour of its phase, and the phase suggests the hours. for someone new to fasting they start at twelve."),
     ("on monday", "a letter about the week you kept, with a question at the end."),
-    ("the twelfth day", "hæl reads the days back to you."),
+    ("the twelfth day", "hæl reads the days back to you. if notes are allowed, it also says that the year begins in two days."),
     ("up to a day before the end", "cancel in the App Store and nothing is charged. the timer stays free, and every fast you kept stays."),
     ("after the fourteenth", "the year begins, at $49.99, until cancelled."),
 ]
 PLATES = [
-    (1, "the cycle", "fasting, in step with the cycle: the fast's ring at fourteen hours, and the line beneath it"),
-    (4, "the letter", "on monday, a letter: the week, the moon new, and one question"),
+    (2, "the cycle", "fasting, in step with your cycle: the ring in the colour of the phase, and the hours it suggests"),
+    (3, "the letter", "on monday, a letter for you: your week, read back"),
+    (5, "the stories", "an old story kept beside yours: persephone, ungnyeo, penelope, the selkie and inanna"),
 ]
-plates = "".join(f'<figure><img src="/images/plates/plate-{n}.webp" width="600" height="1304" alt="{alt}"><figcaption>{cap}</figcaption></figure>' for n, cap, alt in PLATES)
+plates = "".join(f'<figure><img src="/images/plates/plate-{n}.webp?v=52" width="600" height="1304" alt="{alt}"><figcaption>{cap}</figcaption></figure>' for n, cap, alt in PLATES)
 days = "".join(f"<li><strong>{d}</strong>{t}</li>" for d, t in DAYS)
 body = f"""{shell.title_block("the full witness", "the first fourteen days.", "the timer is free for good. the year begins with fourteen days free, and these are the pages they open.")}
 <div class="fd-go">{shell.BADGE}<p>for new subscribers. after fourteen days the year is $49.99, until cancelled. cancel at least a day before they end and nothing is charged.</p></div>
@@ -44,7 +45,7 @@ body = f"""{shell.title_block("the full witness", "the first fourteen days.", "t
 {shell.closing("the first fast can begin tonight.")}
 {shell.more([("/how-to-use-hael/", "how to use hæl →"), ("/#questions", "questions →"), ("/", "← hæl, the fasting timer")])}"""
 head = shell.head(title="The First Fourteen Days, Free | hæl", path="/fourteen-days/",
-                  description="what hæl's fourteen free days open: the hours each phase suggests, and a letter on monday. the timer is free for good.")
+                  description="what hæl's fourteen free days open: the hours each phase suggests, a letter on monday, and an old story beside yours. the timer is free for good.")
 out = ROOT / "fourteen-days" / "index.html"
 out.parent.mkdir(exist_ok=True)
 out.write_text(shell.page(head_html=head.replace("</style>", CSS + "</style>"), body=body, current="/fourteen-days/"))

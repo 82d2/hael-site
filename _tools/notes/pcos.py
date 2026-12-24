@@ -183,7 +183,7 @@ PCOS_BODY = f"""
 
             <h2>what if your cycle is irregular, or absent?</h2>
             <p>then hours suggested for each phase of the cycle may not fit you. the phases assume that ovulation happens and the next period follows on time. with PCOS ovulation often doesn't happen, or not on a schedule, so a "luteal phase" counted from the calendar may not be one at all. no trial has tested fasting by phase in anyone, and in PCOS there is even less to go on.</p>
-            <p>hæl counts the phase from the day your last period began and the cycle length it knows, which it keeps between 21 and 45 days. if a period comes later than that, it counts on as though a new cycle had begun, so until you enter the next period, the phase on screen is a guess. when cycles are far apart, the guess is often wrong, and turning the cycle off is the more honest choice. either way the suggestions stay suggestions: the dial turns to any length.</p>
+            <p>hæl counts the phase from the day your last period began and the cycle length it knows, which it keeps between 21 and 45 days. if a period is more than three days late, hæl shows no phase until you enter the next one, rather than guess. when that happens often, turning the cycle off is the simpler choice. either way the suggestions stay suggestions: the dial turns to any length.</p>
 
             <h2>setting up hæl with an irregular cycle</h2>
             <ol>
@@ -207,6 +207,7 @@ PCOS_APPNOTE = ("article-pcos", "hæl, a fasting timer for iPhone, works with a 
 
 PCOS_NOTE = dict(
     slug="pcos-intermittent-fasting",
+    modified="2026-12-24",
     title="PCOS and Intermittent Fasting: What the Research Shows | hæl",
     description="what trials of intermittent fasting in PCOS, now named PMOS, found for weight, insulin, androgens and periods, and who shouldn't fast.",
     kicker="the syndrome",

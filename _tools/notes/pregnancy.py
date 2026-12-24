@@ -283,7 +283,7 @@ PREG_BODY = f"""
             <ol>
                 <li>end any fast that is running. press end, or "discard this fast" if you'd rather it left no page.</li>
                 <li>stop beginning new ones. hæl needs nothing from you to pause, and nothing is lost by stopping. on a day you open it, you can press rest under begin, and the screen reads "resting today. the practice keeps no score against it." rest marks one day at a time; there is no switch that pauses hæl for months.</li>
-                <li>quiet the cycle. if you chose "I don't keep one" at the start, there is nothing to change. if you keep a cycle, hæl goes on counting phases from the last period you entered, through a pregnancy and through the months before periods return after birth, as if cycles were still coming. that count means nothing now. from hæl 5, out on november 17, turn off "track a cycle" on the cycle card in settings: the phases stop, and the record you kept stays for later. in earlier versions a kept cycle can't be switched off, so with the full witness turn off "the cycle shapes the suggestion" under the cycle, and read any phase on screen as blank.</li>
+                <li>quiet the cycle. if you chose "I don't keep one" at the start, there is nothing to change. if you keep a cycle, hæl shows no phase once a period is more than three days late, but it still holds the last one you entered. turn off "track a cycle" on the cycle card in settings: the record you kept stays for later.</li>
                 <li>quiet the notes. in settings, under the practice, turn off the daily check-in, and with it turn off the two notes. then hæl sends no morning nudge and no phase notes.</li>
                 <li>set the scale aside. weight is meant to rise in pregnancy, and the body ledger's readings are built for ordinary months, not for these. in settings, under the form, turn on "numbers out of sight", or turn off "weight" under Apple Health, so hæl stops syncing weight with it.</li>
                 <li>keep the ledger. everything you have already recorded stays on your device and in your private iCloud. under the record, you can export it as a spreadsheet, a full backup, or a page to read. when you are ready to fast again, with a doctor's word, the ledger is still there.</li>
@@ -301,6 +301,7 @@ PREG_APPNOTE = ("article-pregnancy", "hæl is a fasting timer for iPhone, not fo
 
 PREG_NOTE = dict(
     slug="intermittent-fasting-pregnancy-breastfeeding",
+    modified="2026-12-24",
     title="Intermittent Fasting When Pregnant or Breastfeeding | hæl",
     description="is intermittent fasting safe while trying to conceive, pregnant or breastfeeding? what guidance and research say, and how to pause hæl.",
     kicker="the pause",
