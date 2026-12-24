@@ -16,12 +16,18 @@ PUBLISHED = "2026-10-12"
 PUBLISHED_TEXT = "october 12, 2026"
 
 # the quiet App Store note after each short answer: one true sentence about hæl, and the badge
-APPNOTES = {'weight-gain-before-period': ('article-water', 'hæl, a fasting timer for iPhone, reads each morning against the water your body usually carries on those days, never against yesterday.'), 'intermittent-fasting-menstrual-cycle': ('article-cycle', 'hæl, a fasting timer for iPhone, suggests hours for each phase of the cycle, and keeps them a suggestion, never a rule.'), 'intermittent-fasting-for-beginners': ('article-beginners', 'hæl, a fasting timer for iPhone, sets the hours on a dial and writes a new page for each stretch of the fast, with no badges and no coaching.'), 'how-to-use-hael': ('guide-use', 'hæl is a fasting timer for iPhone, iPad and Apple Watch. the timer, the ledger and rest days are free.'), 'cycle-syncing-fasting': ('guide-cycle', 'hæl, a fasting timer for iPhone, reads the phase from Apple Health or your last period and suggests the hours for it.')}
+APPNOTES = {'weight-gain-before-period': ('article-water', 'hæl, a fasting timer for iPhone, reads each morning against the water your body usually carries on those days, never against yesterday.'), 'intermittent-fasting-menstrual-cycle': ('article-cycle', 'hæl, a fasting timer for iPhone, suggests hours for each phase of the cycle, and keeps them a suggestion, never a rule.'), 'intermittent-fasting-for-beginners': ('article-beginners', 'hæl, a fasting timer for iPhone, sets the hours on a dial and writes a new page for each stretch of the fast, with no badges and no coaching.'), 'how-to-use-hael': ('guide-use', 'hæl is a fasting timer for iPhone, iPad and Apple Watch.'), 'cycle-syncing-fasting': ('guide-cycle', 'hæl, a fasting timer for iPhone, reads the phase from Apple Health or your last period and suggests the hours for it.')}
+# hæl isn't for these times, so this page asks for nothing: no badge, no
+# offer, and no App Store banner
+NO_ASK = {'intermittent-fasting-pregnancy-breastfeeding'}
 def APPNOTE(slug):
     ct, text = APPNOTES[slug]
+    if slug in NO_ASK:
+        return (f'<aside class="appnote" aria-label="hæl"><img class="ai" src="/images/app/icon-day.png" width="56" height="56" alt="">\n'
+                f'<div><p>{text}</p></div></aside>')
     store = f"https://apps.apple.com/app/apple-store/id6778956802?pt=129001731&amp;ct={ct}&amp;mt=8"
     return (f'<aside class="appnote" aria-label="hæl"><img class="ai" src="/images/app/icon-day.png" width="56" height="56" alt="">\n'
-            f'<div><p>{text} free to download, with fourteen days of the full witness free first.</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
+            f'<div><p>{text} the timer is free for good. the hours by phase and monday’s letter are in the full witness: <a href="/fourteen-days/">fourteen days free</a>, then by the year until cancelled.</p>\n<a class="ab" href="{store}"><img src="/images/app-store-badge.svg" width="120" height="40" alt="Download hæl on the App Store"></a></div></aside>')
 
 
 import html as _html, re as _re
@@ -83,7 +89,7 @@ def page(slug, title, description, kicker, h1, short, body, sources, headline, p
     src = "\n".join(f'    <li id="s{i}">{s["html"]}</li>' for i, s in enumerate(sources, 1))
     # The App Store box inside the text becomes the closing line, with Apple's badge.
     body = body.replace('<div class="aside">', '<div class="closing">').replace(
-        f'<a class="download" href="{STORE}">hæl on the App Store</a>', shell.BADGE)
+        f'<a class="download" href="{STORE}">hæl on the App Store</a>', '' if slug in NO_ASK else shell.BADGE)
     same = [o for o in NOTES if o["slug"] != slug and GROUP_OF.get(o["slug"]) == GROUP_OF.get(slug)][:3]
     others = [(f"/{o['slug']}/", o["h1"] + " →") for o in same] + [("/notes/", "all the notes →")]
     sources_html = (f"""<section class="sources" aria-labelledby="sources">
@@ -111,7 +117,7 @@ def page(slug, title, description, kicker, h1, short, body, sources, headline, p
 {shell.more(others + [("/", "← hæl, the fasting timer")])}"""
     return shell.page(
         head_html=shell.head(title=title, description=description, path=f"/{slug}/",
-                             og_type="article", og_title=headline, extra=extra,
+                             og_type="article", og_title=headline, extra=extra, banner=slug not in NO_ASK,
                              **({"og_image": og_image, "og_image_alt": f"{h1}. what the research shows, from hæl."} if og_image else {})),
         body=article, current=f"/{slug}/")
 

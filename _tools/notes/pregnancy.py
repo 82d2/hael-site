@@ -297,7 +297,7 @@ PREG_BODY = f"""
 """
 
 # for APPNOTES in build_notes.py: (campaign token, one true sentence)
-PREG_APPNOTE = ("article-pregnancy", "hæl is a fasting timer for iPhone, not for pregnancy or breastfeeding; it makes no fertility claim, and rest days are free.")
+PREG_APPNOTE = ("article-pregnancy", "hæl is a fasting timer for iPhone, not for pregnancy or breastfeeding; it makes no fertility claim.")
 
 PREG_NOTE = dict(
     slug="intermittent-fasting-pregnancy-breastfeeding",
