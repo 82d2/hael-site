@@ -32,6 +32,7 @@ nav.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center
 nav.top .side{display:flex;align-items:baseline;gap:30px}nav.top .side.end{justify-content:flex-end}
 nav.top .mark{font-size:26px;letter-spacing:.01em;line-height:1;color:var(--ink);text-decoration:none}
 nav.top a.link{font-size:15px;font-style:italic;color:var(--soft);text-decoration:none}
+nav.top a.link,nav.top a.bracket{padding:12px 0}
 nav.top a.link:hover{color:var(--ink)}
 .bracket{font-size:15px;font-style:italic;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
 .bracket::before{content:"[\\2009\\2009"}.bracket::after{content:"\\2009\\2009]"}
@@ -97,8 +98,11 @@ BADGE = (f'<a href="{STORE}"><img src="/images/app-store-badge.svg" width="138" 
 PITCH = "hæl is a cycle-aware intermittent fasting timer for iPhone. no account, no ads, nothing asked of you."
 
 
+SMART = '<meta name="apple-itunes-app" content="app-id=6778956802">\n'
+
+
 def head(*, title, description, path, og_type="website", og_title=None, extra="",
-         og_image="/og-image.png", og_image_alt="hæl · a fasting timer that observes instead of coaching."):
+         banner=True, og_image="/og-image.png", og_image_alt="hæl · a fasting timer that observes instead of coaching."):
     """Everything inside <head>. `path` is the page's address on the site,
     e.g. "/privacy/"; `extra` is page-specific markup such as structured data."""
     url = SITE + path
@@ -108,8 +112,7 @@ def head(*, title, description, path, og_type="website", og_title=None, extra=""
 <title>{title}</title>
 <meta name="description" content="{description}">
 <link rel="canonical" href="{url}">
-<meta name="apple-itunes-app" content="app-id=6778956802">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+{SMART if banner else ""}<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta property="og:title" content="{og_title}">
