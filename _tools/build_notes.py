@@ -286,6 +286,7 @@ USE_BODY = f"""
 
             <h2>2. begin</h2>
             <p>press begin. the ring fills as the hours pass, and beneath it are the time and the stretch of the fast you are in: the threshold, at hour six. each stretch has its own writing, so the words under the ring change as the fast goes on.</p>
+            <p>a fast can also be set for later. when its hour comes hæl says so, if notes are on, and the fast begins with a tap. Siri opens hæl with the hours ready, and begin is still yours to press.</p>
 
             <h2>3. change the goal, or when it began</h2>
             <p>under the ring are the goal and the time the fast will end. tap either to change it: the start to the minute, the end in whole hours. if you forgot to press begin, move the start back to when you really stopped eating. it can go back up to three days, but never into the fast before. if a fast was ended by mistake and begun again within the hour, the ledger offers to combine the two into one.</p>
@@ -300,16 +301,19 @@ USE_BODY = f"""
             <p>under begin is rest. press it on a day you won't fast, and the ledger keeps the day as rest rather than a gap.</p>
 
             <h2>7. the ledger</h2>
-            <p>the ledger, at the foot of home, keeps your fasts and rest days week by week.</p>
+            <p>the ledger, at the foot of home, opens on this week: a thread with a bead for each day a fast ended, a pearl for the fast under way, and each night's moon beneath. touch a day to read it. under the week every fast is written in words, with the times it began and ended.</p>
 
-            <h2>8. notifications</h2>
-            <p>if you allow them, hæl sends a quiet line when a fast begins, at some of its milestones, and when it reaches its goal. there are no badges to earn and no reminders to do better.</p>
+            <h2>8. the rhythm</h2>
+            <p>in the ledger, press set a rhythm, then choose the days and one window for eating. the fast is the hours before the window opens. with notes on, hæl says when the window closes, and waits: no fast begins without a tap, and a night let pass leaves no mark. a rhythm can be changed or let go at any time, and it is free.</p>
 
-            <h2>9. the watch and the home screen</h2>
+            <h2>9. notifications</h2>
+            <p>if you allow them, hæl sends a quiet line at some of a fast's hours, when it reaches its goal, and, with a rhythm set, when the window closes. there are no badges to earn and no reminders to do better.</p>
+
+            <h2>10. the watch and the home screen</h2>
             <p>the watch shows the fast in progress, and widgets keep it on the home and lock screens. hæl also runs on iPad.</p>
 
             <h2>the full witness</h2>
-            <p>the timer, the ledger, the daily greeting and rest days are free and complete. the full witness adds the cycle: the ring in the colour of the phase, hours suggested for each phase, weight read against the cycle, a letter each monday about the week you kept, and a reading each month and each season. it comes by the year, with fourteen days first, or by the month; or once, for good, from settings. <a href="/cycle-syncing-fasting/">how hæl reads the cycle</a>.</p>
+            <p>the timer, the ledger, the rhythm, the daily greeting and rest days are free and complete. the full witness adds the cycle: the ring in the colour of the phase, hours suggested for each phase, weight read against the cycle, a letter each monday about the week you kept, and a reading each month and each season. it comes by the year, with fourteen days first, or by the month; or once, for good, from settings. <a href="/cycle-syncing-fasting/">how hæl reads the cycle</a>.</p>
 
             <div class="aside">
                 <p>hæl is on the App Store for iPhone, iPad and Apple Watch, with no account to make.</p>
@@ -383,7 +387,7 @@ NOTES = [
          body=BEGIN_BODY, sources=BEGIN_SOURCES, published="2026-11-02", published_text="november 2, 2026"),
     dict(slug="how-to-use-hael",
          title="How to Use hæl: A First Fast, Step by Step | hæl",
-         description="a step-by-step guide to hæl, the fasting timer for iPhone: setting the hours, beginning and ending a fast, rest days, the ledger, and the full witness.",
+         description="a step-by-step guide to hæl, the fasting timer for iPhone: setting the hours, beginning and ending a fast, rest days, the ledger, the rhythm, and the full witness.",
          kicker="a guide",
          h1="how to use hæl",
          headline="How to use hæl, the fasting timer, step by step",
@@ -515,7 +519,7 @@ def llms():
              "- Platform: iPhone, iPad, Apple Watch. App Store: https://apps.apple.com/app/id6778956802",
              "- Price: the fasting timer, the ledger and rest days are free. The full witness (cycle-aware suggestions, the body ledger, weekly letters, monthly and seasonal readings) is $49.99 a year with fourteen days free first, $7.99 a month, or $129.99 once.",
              "- Privacy: no account. Nothing about fasting, weight, the cycle or Apple Health leaves the phone. No ads, no tracking.",
-             "- Apple Health: reads period dates, weight and resting heart rate; can write period starts and weight. Fasts are not written to Health as workouts.",
+             "- Apple Health: reads period dates and weight; can write period starts and weight. Fasts are not written to Health as workouts.",
              "- Not medical advice: hæl observes; it does not diagnose or treat anything. It shows a medical-supervision note for fasts of 48 hours or more.", ""]
     for name, line, slugs in GROUPS:
         lines.append(f"## {name[0].upper() + name[1:]}")

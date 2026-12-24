@@ -6,7 +6,7 @@ Key facts:
 - Platform: iPhone, iPad, Apple Watch. App Store: https://apps.apple.com/app/id6778956802
 - Price: the fasting timer, the ledger and rest days are free. The full witness (cycle-aware suggestions, the body ledger, weekly letters, monthly and seasonal readings) is $49.99 a year with fourteen days free first, $7.99 a month, or $129.99 once.
 - Privacy: no account. Nothing about fasting, weight, the cycle or Apple Health leaves the phone. No ads, no tracking.
-- Apple Health: reads period dates, weight and resting heart rate; can write period starts and weight. Fasts are not written to Health as workouts.
+- Apple Health: reads period dates and weight; can write period starts and weight. Fasts are not written to Health as workouts.
 - Not medical advice: hæl observes; it does not diagnose or treat anything. It shows a medical-supervision note for fasts of 48 hours or more.
 
 ## Beginning
