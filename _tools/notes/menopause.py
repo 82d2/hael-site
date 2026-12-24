@@ -241,7 +241,7 @@ MENO_BODY = f"""
             <h2>what if your periods are irregular, or have stopped?</h2>
             <p>then hours suggested for each phase of the cycle may not fit you. in the late transition, gaps of two months or more are part of the definition,{n(1)} and ovulation doesn't follow a calendar. no trial has tested fasting by phase in anyone, and in perimenopause there is nothing at all to go on. after menopause there is no cycle to follow.</p>
             <p>hæl counts the phase from the day your last period began and the cycle length it knows, which it keeps between 21 and 45 days. if a period comes later than that, it counts on as though a new cycle had begun, so until you enter the next period, the phase on screen is a guess. when gaps grow long, the guess is often wrong, and turning the cycle off is the more honest choice.</p>
-            <p>without a cycle, hæl doesn't invent one. the ledger draws the month by the moon, with your fasts round it, and home shows the moon's phase under the dial. the moon is only a calendar there, a way to see a month at a glance; hæl makes no claim that it moves the body, or that it has anything to do with menopause.</p>
+            <p>without a cycle, hæl doesn't invent one. the ledger draws the week by the moon, with your fasts as beads above it, and home shows the moon's phase under the dial. the moon is only a calendar there, a way to see a week at a glance; hæl makes no claim that it moves the body, or that it has anything to do with menopause.</p>
 
             <h2>setting up hæl in perimenopause or after menopause</h2>
             <ol>
@@ -255,13 +255,13 @@ MENO_BODY = f"""
             <p>the timer, the ledger and rest days are free. the hours for each phase and the readings are part of the full witness. <a href="/cycle-syncing-fasting/">how hæl reads the cycle</a>.</p>
 
             <div class="aside">
-                <p>hæl doesn't treat menopause or its symptoms, and neither does fasting. it keeps the hours you choose, works just as well without a cycle, and keeps the month by the moon only as a calendar. there are no badges and no coaching.</p>
+                <p>hæl doesn't treat menopause or its symptoms, and neither does fasting. it keeps the hours you choose, works just as well without a cycle, and keeps the moon only as a calendar. there are no badges and no coaching.</p>
                 <a class="download" href="{STORE}">hæl on the App Store</a>
             </div>
 """
 
 # for APPNOTES in build_notes.py: (campaign token, one true sentence)
-MENO_APPNOTE = ("article-menopause", "hæl, a fasting timer for iPhone, works without a cycle: when periods stop, the ledger keeps the month by the moon, as a calendar and nothing more.")
+MENO_APPNOTE = ("article-menopause", "hæl, a fasting timer for iPhone, works without a cycle: when periods stop, the ledger keeps the week by the moon, as a calendar and nothing more.")
 
 MENO_NOTE = dict(
     slug="intermittent-fasting-menopause",

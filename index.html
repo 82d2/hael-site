@@ -138,7 +138,7 @@
             "name": "does it work with Apple Health?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "yes, with your permission. hæl reads and writes period starts and weight, and can record each fast as a mind and body session if you turn that on. it reads resting heart rate for the weekly letter."
+                "text": "yes, with your permission. hæl reads and writes period starts and weight, and reads resting heart rate for the weekly letter. fasts stay in the ledger and are never written to Health."
             }
         },
         {
@@ -634,7 +634,7 @@ footer{padding-top:44px}
     </div></div>
     <figcaption class="cap"><span class="sc">fig. 6</span>the active fast, close. draw the hours along the ring.</figcaption>
   </figure>
-  <div class="txt"><h2>a new page for every hour.</h2><p>begin a fast and the ring keeps time. the words beneath it change as the body does: the threshold, the crossing, the quiet hours. no streak flames, no badges, no voice telling you to push.</p></div>
+  <div class="txt"><h2>a new page for every hour.</h2><p>begin a fast and the ring keeps time. the words beneath it change as the hours do: the threshold, the crossing, the quiet hours. no streak flames, no badges, no voice telling you to push.</p></div>
 </div></section>
 
 <div class="band" id="letters"><div class="wrap"><span class="sc orn"><svg><use href="#enso"/></svg>vii. the letters</span></div></div>
@@ -700,7 +700,7 @@ footer{padding-top:44px}
     <details><summary>is there a free trial?</summary><p>yes. the year begins with fourteen days at no cost for new subscribers. cancel in the App Store at least a day before they end and nothing is charged. the timer stays free either way, and everything you kept stays.</p></details>
     <details><summary>does hæl work without a period, or on birth control?</summary><p>yes. cycle tracking can be turned off in settings, and then the ring keeps the hours alone and the body ledger compares each morning with this time last month instead of with the cycle.</p></details>
     <details><summary>is it a subscription?</summary><p>the fasting timer is free and complete, for good. the full witness, which reads the cycle and the body over time, is a plan: $49.99 a year, with fourteen days free first, or $7.99 a month, renewing until cancelled, any time, in the App Store. or once, for good, $129.99, in settings.</p></details>
-    <details><summary>does it work with Apple Health?</summary><p>yes, with your permission. hæl reads and writes period starts and weight, and can record each fast as a mind and body session if you turn that on. it reads resting heart rate for the weekly letter.</p></details>
+    <details><summary>does it work with Apple Health?</summary><p>yes, with your permission. hæl reads and writes period starts and weight, and reads resting heart rate for the weekly letter. fasts stay in the ledger and are never written to Health.</p></details>
     <details><summary>where does my data go?</summary><p>to your phone, your own iCloud, and Apple Health. there is no account and no server of ours. usage counts go to TelemetryDeck under an install ID, never what you wrote, and purchases are checked through RevenueCat; neither sees your records.</p></details>
     <details><summary>does it run on Apple Watch and iPad?</summary><p>yes. the watch shows the fast in progress, widgets keep it on the home and lock screens, and the app runs on iPad.</p></details>
     <details><summary>is hæl medical advice?</summary><p>no. it observes; it does not diagnose, treat, or prescribe. fasts beyond forty-eight hours should be medically supervised, and hæl says so each time. settings links to eating disorder support.</p></details>
@@ -722,7 +722,7 @@ footer{padding-top:44px}
 
 <script>
 // the hours as specimens, each with its arc of the day
-const H=[['lauds','dawn',0,3],['prime','first light',3,6],['terce','the third hour',6,9],['noon','midday',9,12],['none','the ninth hour',12,16],['vespers','evening prayer',16,20],['compline','night',20,24],['vigil','the long watch',24,null]];
+const H=[['lauds','dawn',0,3],['prime','first light',3,6],['terce','the third hour',6,9],['noon','midday',9,12],['nones','the ninth hour',12,16],['vespers','evening prayer',16,20],['compline','night',20,24],['vigil','the long watch',24,null]];
 const ro=['i','ii','iii','iv','v','vi','vii','viii'];
 document.getElementById('harches').innerHTML=H.map(([n,ph,a,b],i)=>`<li><span class="n">${ro[i]}.</span><span><span class="nm">${n}</span><span class="ph">${ph}</span></span><span class="hr">${b===null?'24h on':`${a}–${b}h`}</span></li>`).join('');
 // the next letter, counted on this device
@@ -962,10 +962,10 @@ lr.addEventListener('pointerdown',e=>{e.preventDefault();lr.setPointerCapture(e.
 lr.addEventListener('pointermove',e=>{if(touched==null)return;const n=nearest(e);if(n!==touched){touched=n;drawLedger();}});
 ['pointerup','pointercancel'].forEach(t=>lr.addEventListener(t,()=>{touched=null;drawLedger();}));
 $('day').addEventListener('input',ledger); whenNear(['lring','day'],ledger);
-const P={menstrual:['rgba(221,188,185,.5)','12–14','the hormonal floor, everything drawn low. the body conserves, rebuilds from the ground.','shorter fasts are typical here. iron-rich foods matter when eating.'],
- follicular:['rgba(226,207,198,.6)','16–18','a rising tide internally, mood and energy often lift with it.','energy and tolerance tend to be higher in this window.'],
- ovulation:['rgba(223,208,181,.5)','16–20','the hormonal peak, the body at full capacity. confidence and clarity often arrive uninvited.','the body at its most resilient. protein matters when breaking.'],
- luteal:['rgba(212,201,222,.5)','14–16','the body turns inward, warmth-seeking. fatigue, appetite shifts, emotional weather are common and expected.','the appetite has its own weather, moderate fasts are typical here.']};
+const P={menstrual:['rgba(221,188,185,.5)','12–14','the period itself.','the hours this phase suggests: 12–14 hours.'],
+ follicular:['rgba(226,207,198,.6)','16–18','from the period’s end to ovulation.','the hours this phase suggests: 16–18 hours.'],
+ ovulation:['rgba(223,208,181,.5)','16–20','mid-cycle, a day or two.','the hours this phase suggests: 16–20 hours.'],
+ luteal:['rgba(212,201,222,.5)','14–16','from ovulation until the next period.','the hours this phase suggests: 14–16 hours.']};
 // a phase chosen by its button moves the bead to the phase's first full day; a bead chosen on the ring lights its phase
 const FIRST={menstrual:3,follicular:10,ovulation:14,luteal:21};
 function phase(p,fromBead){const v=P[p];$('psum').textContent=v[2];$('ptip').textContent=v[3];
@@ -1066,7 +1066,7 @@ const moonName=p=>p<.034||p>.966?'the new moon':Math.abs(p-.25)<.034?'the first 
 const moonUnder=p=>p<.034||p>.966?'in the dark of the moon':Math.abs(p-.5)<.034?'under the full moon':p<.5?'under a waxing moon':'under a waning moon';
 const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy'];
 const spell=n=>n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
-const HOURS=[[0,'lauds'],[3,'prime'],[6,'terce'],[9,'noon'],[12,'none'],[16,'vespers'],[20,'compline'],[24,'vigil']];
+const HOURS=[[0,'lauds'],[3,'prime'],[6,'terce'],[9,'noon'],[12,'nones'],[16,'vespers'],[20,'compline'],[24,'vigil']];
 const hourName=e=>{let n='lauds';for(const [h,w] of HOURS) if(e>=h) n=w;return n;};
 function glyph(svg,p,r=6.5){
   while(svg.firstChild) svg.removeChild(svg.firstChild);

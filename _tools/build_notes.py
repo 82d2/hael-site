@@ -309,7 +309,7 @@ USE_BODY = f"""
             <p>the watch shows the fast in progress, and widgets keep it on the home and lock screens. hæl also runs on iPad.</p>
 
             <h2>the full witness</h2>
-            <p>the timer, the ledger, the daily greeting and rest days are free and complete. the full witness adds the cycle: the ring in the colour of the phase, hours suggested for each phase, weight read against the cycle, every fast back to the first, and a letter each monday about the week you kept. it comes by the year, with fourteen days first, or by the month; or once, for good, from settings. <a href="/cycle-syncing-fasting/">how hæl reads the cycle</a>.</p>
+            <p>the timer, the ledger, the daily greeting and rest days are free and complete. the full witness adds the cycle: the ring in the colour of the phase, hours suggested for each phase, weight read against the cycle, a letter each monday about the week you kept, and a reading each month and each season. it comes by the year, with fourteen days first, or by the month; or once, for good, from settings. <a href="/cycle-syncing-fasting/">how hæl reads the cycle</a>.</p>
 
             <div class="aside">
                 <p>hæl is on the App Store for iPhone, iPad and Apple Watch, with no account to make.</p>
@@ -388,7 +388,7 @@ NOTES = [
          h1="how to use hæl",
          headline="How to use hæl, the fasting timer, step by step",
          short="turn the dial to the hours you want and press begin. the ring keeps time, and the words beneath it change with each stretch of the fast. change the goal or the start by tapping it; end the fast when you choose, and the ledger keeps it. the timer, the ledger and rest days are free.",
-         body=USE_BODY, sources=[], published="2026-11-02", published_text="november 2, 2026", modified="2026-11-25", guide=True),
+         body=USE_BODY, sources=[], published="2026-11-02", published_text="november 2, 2026", modified="2026-12-24", guide=True),
     dict(slug="cycle-syncing-fasting",
          title="Cycle Syncing Your Fasts in hæl: Phases and Hours | hæl",
          description="how hæl suggests fasting hours for each phase of the cycle, connects to Apple Health, and reads weight against it. and how it works without a cycle.",
@@ -529,8 +529,8 @@ def llms():
     return "\n".join(lines)
 
 def sitemap():
-    fixed = [("", "2026-11-29"), ("notes/", "2026-11-29"), ("about/", "2026-11-29"), ("privacy/", "2026-10-18"),
-             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-11-14")]
+    fixed = [("", "2026-12-24"), ("notes/", "2026-11-29"), ("about/", "2026-11-29"), ("privacy/", "2026-10-18"),
+             ("consumer-health-data/", "2026-10-18"), ("terms/", "2026-10-18"), ("press/", "2026-11-03"), ("support/", "2026-12-24")]
     urls = fixed + [(n["slug"] + "/", n.get("modified") or n.get("published", PUBLISHED)) for n in NOTES]
     body = "\n".join(f"    <url>\n        <loc>https://hael.app/{u}</loc>\n        <lastmod>{d}</lastmod>\n    </url>" for u, d in urls)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n'
