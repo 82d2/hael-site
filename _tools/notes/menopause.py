@@ -265,6 +265,7 @@ MENO_APPNOTE = ("article-menopause", "hæl, a fasting timer for iPhone, works wi
 
 MENO_NOTE = dict(
     slug="intermittent-fasting-menopause",
+    modified="2026-12-24",
     title="Intermittent Fasting and Menopause: The Research | hæl",
     description="what trials of intermittent fasting in perimenopause and after menopause found for weight, muscle, bone, hot flushes and sleep, and who shouldn't fast.",
     kicker="the transition",

@@ -207,6 +207,7 @@ PCOS_APPNOTE = ("article-pcos", "hæl, a fasting timer for iPhone, works with a 
 
 PCOS_NOTE = dict(
     slug="pcos-intermittent-fasting",
+    modified="2026-12-24",
     title="PCOS and Intermittent Fasting: What the Research Shows | hæl",
     description="what trials of intermittent fasting in PCOS, now named PMOS, found for weight, insulin, androgens and periods, and who shouldn't fast.",
     kicker="the syndrome",

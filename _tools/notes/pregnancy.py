@@ -301,6 +301,7 @@ PREG_APPNOTE = ("article-pregnancy", "hæl is a fasting timer for iPhone, not fo
 
 PREG_NOTE = dict(
     slug="intermittent-fasting-pregnancy-breastfeeding",
+    modified="2026-12-24",
     title="Intermittent Fasting When Pregnant or Breastfeeding | hæl",
     description="is intermittent fasting safe while trying to conceive, pregnant or breastfeeding? what guidance and research say, and how to pause hæl.",
     kicker="the pause",
