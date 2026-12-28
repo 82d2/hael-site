@@ -188,7 +188,7 @@ MOON_BODY = f"""
             </ul>
 
             <h2>how hæl draws the moon</h2>
-            <p>hæl draws the moon as the sky's calendar over the nights your fasts cross, because that is plainly true: if a fast ran through the night, the moon was in the sky above it. it is worked out on your phone from the time zone alone, with no location asked and nothing sent.</p>
+            <p>hæl draws the moon as the sky's calendar over the nights your fasts cross, because that is plainly true: if a fast ran through the night, the moon was in the sky above it. it is worked out on your phone from the time zone alone, with no location asked.</p>
             <p>it is never drawn round the cycle's ring or set against your periods, and it is never a reading of the body. hæl doesn't group fasts or anything else by the moon's phase, because a chart sorted that way would show patterns that chance alone makes. the moon never changes the hours hæl suggests, and nothing in hæl asks you to fast by it.</p>
 
             <h2>where the moon appears in hæl</h2>
@@ -211,7 +211,7 @@ MOON_APPNOTE = ("article-moon", "hæl, a fasting timer for iPhone, draws the moo
 
 MOON_NOTE = dict(
     slug="menstrual-cycle-moon",
-    modified="2026-12-24",
+    modified="2026-12-27",
     title="The Moon and the Menstrual Cycle: The Research | hæl",
     description="does the moon affect your period? what large datasets and long diaries found, why chance makes a link look real, and how to read your own record.",
     kicker="the moon",
